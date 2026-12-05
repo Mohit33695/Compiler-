@@ -1,0 +1,206 @@
+Start testing: Dec 05 10:28 India Standard Time
+----------------------------------------------------------
+1/8 Testing: quizforge_unit_tests
+1/8 Test: quizforge_unit_tests
+Command: "C:/Users/Mohit Gaonkar/OneDrive/Documents/Desktop/QuizForge/build/quizforge_tests.exe"
+Directory: C:/Users/Mohit Gaonkar/OneDrive/Documents/Desktop/QuizForge/build
+"quizforge_unit_tests" start time: Dec 05 10:28 India Standard Time
+Output:
+----------------------------------------------------------
+========================================
+       QUIZFORGE TEST SUITE            
+========================================
+
+[ RUN      ] Lexer: recognizes all keywords
+[       OK ]
+
+[ RUN      ] Lexer: strings, numbers, locations
+[       OK ]
+
+[ RUN      ] Lexer: rejects unexpected characters
+[       OK ]
+
+[ RUN      ] Lexer: rejects unterminated strings
+[       OK ]
+
+[ RUN      ] Lexer: escapes and comments
+[       OK ]
+
+[ RUN      ] Lexer: BOM and CRLF handling
+[       OK ]
+
+[ RUN      ] Parser: parses a complete quiz
+[       OK ]
+
+[ RUN      ] Parser: all difficulties and MEDIUM default
+[       OK ]
+
+[ RUN      ] Parser: creator shuffle settings
+[       OK ]
+
+[ RUN      ] Parser: question image metadata
+[       OK ]
+
+[ RUN      ] Parser: rejects invalid difficulty
+[       OK ]
+
+[ RUN      ] Parser: missing keywords and braces
+[       OK ]
+
+[ RUN      ] Parser: invalid answers and questions
+[       OK ]
+
+[ RUN      ] Parser: unescapes strings
+[       OK ]
+
+[ RUN      ] Semantic: accepts a valid quiz
+[       OK ]
+
+[ RUN      ] Semantic: validates title and description
+[       OK ]
+
+[ RUN      ] Semantic: validates difficulty
+[       OK ]
+
+[ RUN      ] Semantic: validates questions and answers
+[       OK ]
+
+[ RUN      ] Semantic: duplicate and blank options
+[       OK ]
+
+[ RUN      ] Codegen: creates application files
+[       OK ]
+
+[ RUN      ] Codegen: safe HTML
+[       OK ]
+
+[ RUN      ] Codegen: creator settings are locked
+[       OK ]
+
+[ RUN      ] Codegen: CSS and JavaScript
+[       OK ]
+
+[ RUN      ] Codegen: timer for every difficulty
+[       OK ]
+
+[ RUN      ] Codegen: validates output directory
+[       OK ]
+
+========================================
+Assertions: 148  Failures: 0
+RESULT: ALL TESTS PASSED
+<end of output>
+Test time =   1.08 sec
+----------------------------------------------------------
+Test Passed.
+"quizforge_unit_tests" end time: Dec 05 10:28 India Standard Time
+"quizforge_unit_tests" time elapsed: 00:00:01
+----------------------------------------------------------
+
+2/8 Testing: quizforge_example_sample
+2/8 Test: quizforge_example_sample
+Command: "C:/Users/Mohit Gaonkar/OneDrive/Documents/Desktop/QuizForge/build/quizforge.exe" "C:/Users/Mohit Gaonkar/OneDrive/Documents/Desktop/QuizForge/examples/sample.quiz" "--output" "C:/Users/Mohit Gaonkar/OneDrive/Documents/Desktop/QuizForge/build/test-output-sample" "--no-ast" "--quiet"
+Directory: C:/Users/Mohit Gaonkar/OneDrive/Documents/Desktop/QuizForge/build
+"quizforge_example_sample" start time: Dec 05 10:28 India Standard Time
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   0.23 sec
+----------------------------------------------------------
+Test Passed.
+"quizforge_example_sample" end time: Dec 05 10:28 India Standard Time
+"quizforge_example_sample" time elapsed: 00:00:00
+----------------------------------------------------------
+
+3/8 Testing: quizforge_example_easy
+3/8 Test: quizforge_example_easy
+Command: "C:/Users/Mohit Gaonkar/OneDrive/Documents/Desktop/QuizForge/build/quizforge.exe" "C:/Users/Mohit Gaonkar/OneDrive/Documents/Desktop/QuizForge/examples/easy.quiz" "--output" "C:/Users/Mohit Gaonkar/OneDrive/Documents/Desktop/QuizForge/build/test-output-easy" "--no-ast" "--quiet"
+Directory: C:/Users/Mohit Gaonkar/OneDrive/Documents/Desktop/QuizForge/build
+"quizforge_example_easy" start time: Dec 05 10:28 India Standard Time
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   0.07 sec
+----------------------------------------------------------
+Test Passed.
+"quizforge_example_easy" end time: Dec 05 10:28 India Standard Time
+"quizforge_example_easy" time elapsed: 00:00:00
+----------------------------------------------------------
+
+4/8 Testing: quizforge_example_hard
+4/8 Test: quizforge_example_hard
+Command: "C:/Users/Mohit Gaonkar/OneDrive/Documents/Desktop/QuizForge/build/quizforge.exe" "C:/Users/Mohit Gaonkar/OneDrive/Documents/Desktop/QuizForge/examples/hard.quiz" "--output" "C:/Users/Mohit Gaonkar/OneDrive/Documents/Desktop/QuizForge/build/test-output-hard" "--no-ast" "--quiet"
+Directory: C:/Users/Mohit Gaonkar/OneDrive/Documents/Desktop/QuizForge/build
+"quizforge_example_hard" start time: Dec 05 10:28 India Standard Time
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   0.08 sec
+----------------------------------------------------------
+Test Passed.
+"quizforge_example_hard" end time: Dec 05 10:28 India Standard Time
+"quizforge_example_hard" time elapsed: 00:00:00
+----------------------------------------------------------
+
+5/8 Testing: quizforge_generated_js_sample
+5/8 Test: quizforge_generated_js_sample
+Command: "C:/Program Files/nodejs/node.exe" "--check" "C:/Users/Mohit Gaonkar/OneDrive/Documents/Desktop/QuizForge/build/test-output-sample/script.js"
+Directory: C:/Users/Mohit Gaonkar/OneDrive/Documents/Desktop/QuizForge/build
+"quizforge_generated_js_sample" start time: Dec 05 10:28 India Standard Time
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   0.10 sec
+----------------------------------------------------------
+Test Passed.
+"quizforge_generated_js_sample" end time: Dec 05 10:28 India Standard Time
+"quizforge_generated_js_sample" time elapsed: 00:00:00
+----------------------------------------------------------
+
+6/8 Testing: quizforge_generated_js_easy
+6/8 Test: quizforge_generated_js_easy
+Command: "C:/Program Files/nodejs/node.exe" "--check" "C:/Users/Mohit Gaonkar/OneDrive/Documents/Desktop/QuizForge/build/test-output-easy/script.js"
+Directory: C:/Users/Mohit Gaonkar/OneDrive/Documents/Desktop/QuizForge/build
+"quizforge_generated_js_easy" start time: Dec 05 10:28 India Standard Time
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   0.11 sec
+----------------------------------------------------------
+Test Passed.
+"quizforge_generated_js_easy" end time: Dec 05 10:28 India Standard Time
+"quizforge_generated_js_easy" time elapsed: 00:00:00
+----------------------------------------------------------
+
+7/8 Testing: quizforge_generated_js_hard
+7/8 Test: quizforge_generated_js_hard
+Command: "C:/Program Files/nodejs/node.exe" "--check" "C:/Users/Mohit Gaonkar/OneDrive/Documents/Desktop/QuizForge/build/test-output-hard/script.js"
+Directory: C:/Users/Mohit Gaonkar/OneDrive/Documents/Desktop/QuizForge/build
+"quizforge_generated_js_hard" start time: Dec 05 10:28 India Standard Time
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   0.07 sec
+----------------------------------------------------------
+Test Passed.
+"quizforge_generated_js_hard" end time: Dec 05 10:28 India Standard Time
+"quizforge_generated_js_hard" time elapsed: 00:00:00
+----------------------------------------------------------
+
+8/8 Testing: quizforge_creator_export
+8/8 Test: quizforge_creator_export
+Command: "C:/Program Files/nodejs/node.exe" "C:/Users/Mohit Gaonkar/OneDrive/Documents/Desktop/QuizForge/tests/test_creator_export.js" "C:/Users/Mohit Gaonkar/OneDrive/Documents/Desktop/QuizForge/build/quizforge.exe" "C:/Users/Mohit Gaonkar/OneDrive/Documents/Desktop/QuizForge/build"
+Directory: C:/Users/Mohit Gaonkar/OneDrive/Documents/Desktop/QuizForge/build
+"quizforge_creator_export" start time: Dec 05 10:28 India Standard Time
+Output:
+----------------------------------------------------------
+Creator serialization compiled; escaping and creator-locked settings verified.
+<end of output>
+Test time =   0.29 sec
+----------------------------------------------------------
+Test Passed.
+"quizforge_creator_export" end time: Dec 05 10:28 India Standard Time
+"quizforge_creator_export" time elapsed: 00:00:00
+----------------------------------------------------------
+
+End testing: Dec 05 10:28 India Standard Time

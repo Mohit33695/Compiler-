@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="Create and export QuizForge quizzes offline.">
+  <title>QuizForge Creator</title>
+  <link rel="stylesheet" href="creator.css">
+</head>
+<body>
+  <a class="skip-link" href="#editor">Skip to quiz editor</a>
+  <header class="topbar">
+    <a class="brand" href="creator.html" aria-label="QuizForge Creator home"><span class="brand-mark">Q</span><span><strong>QuizForge</strong><small>Creator Studio</small></span></a>
+    <div class="top-actions"><span id="save-status" class="save-status" role="status" aria-live="polite">Saved on this device</span><button id="preview-button" class="button secondary" type="button">Preview</button><button id="export-button" class="button primary" type="button">Download .quiz</button></div>
+  </header>
+  <main class="layout" id="editor">
+    <section class="dashboard-hero" aria-labelledby="dashboard-title">
+      <div class="hero-copy"><span class="eyebrow">QUIZFORGE CREATOR STUDIO</span><h1 id="dashboard-title">Build a quiz, your way.</h1><p>Create questions, add images, import a question sheet, and preview exactly what learners will see.</p></div>
+      <div class="hero-stats" aria-label="Quiz progress">
+        <div class="hero-stat"><span>QUESTIONS</span><strong id="hero-question-count">0</strong></div>
+        <div class="hero-stat"><span>READY TO USE</span><strong id="hero-ready-count">0 / 0</strong></div>
+        <div class="hero-stat"><span>EST. TIME</span><strong id="hero-time">0:00</strong></div>
+      </div>
+      <div class="hero-progress"><span id="hero-progress-label">Add your first question to get started</span><div class="hero-progress-track" role="progressbar" aria-label="Quiz questions ready" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="hero-progress-fill"></span></div></div>
+    </section>
+    <nav class="creation-steps" aria-label="Quiz creation steps">
+      <button type="button" class="creation-step active" data-jump="details-card"><span>1</span><strong>Set up</strong><small>Title and rules</small></button>
+      <button type="button" class="creation-step" data-jump="question-list-card"><span>2</span><strong>Build</strong><small>Add questions</small></button>
+      <button type="button" class="creation-step" data-jump="workflow-card"><span>3</span><strong>Review</strong><small>Preview and export</small></button>
+    </nav>
+    <aside class="sidebar">
+      <section class="card details-card" id="details-card">
+        <div class="section-heading"><div><span class="eyebrow">QUIZ SETUP</span><h1>Quiz details</h1></div><span class="step">01</span></div>
+        <label class="field-label" for="quiz-title">Quiz title</label><input id="quiz-title" class="text-input" maxlength="120" placeholder="e.g. C++ Fundamentals">
+        <label class="field-label" for="quiz-description">Description</label><textarea id="quiz-description" class="text-input" rows="3" maxlength="500" placeholder="Tell learners what this quiz covers"></textarea>
+      </section>
+      <section class="card settings-card" id="settings-card">
+        <div class="section-heading"><div><span class="eyebrow">CREATOR CONTROLS</span><h2>Quiz settings</h2></div><span class="step">02</span></div>
+        <label class="field-label" for="difficulty">Difficulty and timer</label><select id="difficulty" class="text-input"><option value="EASY">Easy · 30 seconds per question</option><option value="MEDIUM">Medium · 60 seconds per question</option><option value="HARD">Hard · 90 seconds per question</option></select>
+        <div class="total-time"><span>Total quiz time</span><strong id="total-time">1:00</strong></div>
+        <label class="setting-toggle"><input id="shuffle-questions" type="checkbox"><span><strong>Shuffle questions</strong><small>Change the order for each attempt</small></span></label>
+        <label class="setting-toggle"><input id="shuffle-options" type="checkbox"><span><strong>Shuffle answer choices</strong><small>Keep the correct answer attached</small></span></label>
+      </section>
+      <section class="card question-list-card" id="question-list-card">
+        <div class="section-heading"><div><span class="eyebrow">QUIZ CONTENT</span><h2>Questions <span id="question-count" class="count-pill">0</span></h2></div><span class="step">03</span></div>
+        <ol id="question-list" class="question-list" aria-label="Quiz questions"></ol>
+        <button id="import-questions" class="button secondary add-question" type="button">Paste or import MCQs</button>
+        <button id="add-question" class="button add-question" type="button"><span aria-hidden="true">＋</span> Add a question</button>
+      </section>
+      <p class="local-note"><span aria-hidden="true">◈</span> Your draft stays in this browser. No account or internet connection needed.</p>
+    </aside>
+    <section class="workspace">
+      <div class="workspace-heading"><div><span class="eyebrow">QUESTION EDITOR</span><h2 id="editor-heading">Create your first question</h2><p>Write the prompt, add choices, then mark the correct answer.</p></div><div class="reorder-actions"><button id="move-up" class="icon-button" type="button" aria-label="Move question up" title="Move up">↑</button><button id="move-down" class="icon-button" type="button" aria-label="Move question down" title="Move down">↓</button><button id="delete-question" class="icon-button delete" type="button" aria-label="Delete question" title="Delete question">⌫</button></div></div>
+      <div id="empty-state" class="empty-state card"><span class="empty-icon" aria-hidden="true">✦</span><h3>Your quiz starts here</h3><p>Add a question to begin. You can edit or reorder questions any time.</p><button class="button primary" type="button" data-add-first>Add your first question</button></div>
+      <div id="question-editor" class="editor-stack hidden">
+        <section class="card prompt-card"><div class="card-topline"><span class="number-badge" id="question-number">01</span><span class="muted">QUESTION PROMPT</span></div><label class="visually-hidden" for="question-prompt">Question prompt</label><textarea id="question-prompt" class="prompt-input" rows="3" maxlength="500" placeholder="Type your question here…"></textarea><div class="question-image-editor"><label class="field-label" for="question-image-file">Add an image (optional)</label><input id="question-image-file" class="text-input" type="file" accept="image/png,image/jpeg,image/webp,image/gif"><div id="question-image-preview-wrap" class="question-image-preview-wrap hidden"><img id="question-image-preview" alt=""><div class="image-alt-controls"><label class="field-label" for="question-image-alt">Image description for accessibility</label><input id="question-image-alt" class="text-input" maxlength="180" placeholder="Describe what the image shows"><button id="remove-question-image" class="button secondary" type="button">Remove image</button></div></div><small class="image-help">PNG, JPG, WebP, or GIF up to 1 MB. The image is embedded in the quiz file.</small></div></section>
+        <section class="card answers-card"><div class="section-heading answers-heading"><div><span class="eyebrow">ANSWER CHOICES</span><h3>Choose one correct answer</h3></div><span id="answer-hint" class="answer-hint">Select the circle beside the correct choice</span></div><div id="options-list" class="options-list"></div><button id="add-option" class="button option-add" type="button">＋ Add answer choice</button></section>
+        <section id="validation-panel" class="validation-panel" aria-live="polite"></section>
+      </div>
+      <section class="card workflow-card" id="workflow-card"><div class="workflow-icon">↗</div><div><strong>Ready to make it a quiz?</strong><p>Download your .quiz file, then compile it with the QuizForge program to create the learner version.</p></div><button id="workflow-export" class="button primary" type="button">Export quiz</button></section>
+    </section>
+  </main>
+  <dialog id="preview-dialog" class="preview-dialog" aria-labelledby="preview-title"><div class="preview-top"><div><span class="eyebrow">LEARNER PREVIEW</span><h2 id="preview-title">Quiz preview</h2></div><button id="close-preview" class="icon-button" type="button" aria-label="Close preview">×</button></div><div id="preview-content" class="preview-content"></div><div class="preview-settings" id="preview-settings"></div></dialog>
+  <dialog id="import-dialog" class="preview-dialog import-dialog" aria-labelledby="import-title"><div class="preview-top"><div><span class="eyebrow">QUESTION IMPORT</span><h2 id="import-title">Paste or import MCQs</h2></div><button id="close-import" class="icon-button" type="button" aria-label="Close import">×</button></div><p class="import-help">Paste text or choose a .txt or .md file. Use numbered questions, A) answer choices, and either “Answer: B” or mark the correct choice with * or [x]. Review imported answers before exporting.</p><label class="field-label" for="import-file">Choose a text file</label><input id="import-file" class="text-input" type="file" accept=".txt,.md,text/plain,text/markdown"><label class="field-label" for="import-text">MCQ text</label><textarea id="import-text" class="text-input import-text" rows="12" placeholder="1. What is the capital of France?\nA) Paris\nB) Rome\nC) Madrid\nD) Berlin\nAnswer: A"></textarea><div id="import-summary" class="import-summary" role="status" aria-live="polite"></div><div class="import-actions"><button id="cancel-import" class="button secondary" type="button">Cancel</button><button id="analyze-import" class="button primary" type="button">Analyze questions</button><button id="confirm-import" class="button primary hidden" type="button">Add questions</button></div></dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="creator-core.js"></script>
+  <script src="creator.js"></script>
+</body>
+</html>

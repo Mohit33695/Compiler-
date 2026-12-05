@@ -1,0 +1,63 @@
+// QuizForge sample quiz
+// Compile with: quizforge examples/sample.quiz
+
+QUIZ "C++ Fundamentals"
+
+DESCRIPTION "Test your C++ knowledge with five core language questions."
+
+DIFFICULTY MEDIUM
+
+QUESTION "What is C++?"
+
+OPTIONS {
+    "A programming language"
+    "A database"
+    "An operating system"
+    "A web browser"
+}
+
+ANSWER 1
+
+QUESTION "Which keyword declares a value that cannot be modified after initialization?"
+
+OPTIONS {
+    "var"
+    "let"
+    "const"
+    "static"
+}
+
+ANSWER 3
+
+QUESTION "Which header file provides std::vector?"
+
+OPTIONS {
+    "<array>"
+    "<vector>"
+    "<list>"
+    "<map>"
+}
+
+ANSWER 2
+
+QUESTION "Which operator is used to access a member through a pointer?"
+
+OPTIONS {
+    "."
+    "::"
+    "->"
+    "&"
+}
+
+ANSWER 3
+
+QUESTION "What does RAII stand for in C++?"
+
+OPTIONS {
+    "Resource Acquisition Is Initialization"
+    "Runtime Allocation Is Immediate"
+    "Reference Assignment Is Inherited"
+    "Recursive Access Is Isolated"
+}
+
+ANSWER 1

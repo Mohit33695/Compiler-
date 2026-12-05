@@ -1,0 +1,8 @@
+QUIZ "Unterminated string demo"
+DESCRIPTION "Demonstrates a lexical error."
+QUESTION "This string never ends
+OPTIONS {
+    "First"
+    "Second"
+}
+ANSWER 1

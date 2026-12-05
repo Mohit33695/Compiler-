@@ -1,0 +1,6 @@
+QUIZ "Missing options demo"
+DESCRIPTION "Demonstrates a missing OPTIONS block."
+DIFFICULTY MEDIUM
+
+QUESTION "Pick one?"
+ANSWER 1

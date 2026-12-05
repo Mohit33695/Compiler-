@@ -1,0 +1,15 @@
+QUIZ "Duplicate Options"
+
+DESCRIPTION "Two options are effectively identical."
+
+DIFFICULTY HARD
+
+QUESTION "Which city is the capital of France?"
+
+OPTIONS {
+    "Paris"
+    "paris"
+    "Lyon"
+}
+
+ANSWER 1

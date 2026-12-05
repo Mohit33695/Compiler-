@@ -1,0 +1,62 @@
+// A longer HARD quiz: 90 seconds per question.
+
+QUIZ "Advanced Computer Science"
+
+DESCRIPTION "A challenging set of questions on algorithms, C++, JavaScript, and distributed systems."
+
+DIFFICULTY HARD
+
+QUESTION "What is the average-case time complexity of binary search on a sorted array?"
+
+OPTIONS {
+    "O(n)"
+    "O(log n)"
+    "O(n log n)"
+    "O(1)"
+}
+
+ANSWER 2
+
+QUESTION "Which C++ feature enables runtime polymorphism?"
+
+OPTIONS {
+    "Templates"
+    "Function overloading"
+    "Virtual functions"
+    "Macros"
+}
+
+ANSWER 3
+
+QUESTION "What is the worst-case time complexity of quicksort?"
+
+OPTIONS {
+    "O(n log n)"
+    "O(n^2)"
+    "O(n)"
+    "O(log n)"
+}
+
+ANSWER 2
+
+QUESTION "Which of these is not a JavaScript primitive type?"
+
+OPTIONS {
+    "string"
+    "symbol"
+    "object"
+    "bigint"
+}
+
+ANSWER 3
+
+QUESTION "The CAP theorem forces a choice between which two properties during a network partition?"
+
+OPTIONS {
+    "Consistency and availability"
+    "Durability and consistency"
+    "Latency and throughput"
+    "Storage and memory"
+}
+
+ANSWER 1

@@ -1,0 +1,12 @@
+QUIZ "Unterminated string
+
+DESCRIPTION "This file demonstrates a lexical error."
+
+QUESTION "What happens?"
+
+OPTIONS {
+    "A"
+    "B"
+}
+
+ANSWER 1

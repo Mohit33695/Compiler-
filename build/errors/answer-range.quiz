@@ -1,0 +1,10 @@
+QUIZ "Answer range demo"
+DESCRIPTION "Demonstrates an out-of-range answer."
+DIFFICULTY EASY
+
+QUESTION "Pick one?"
+OPTIONS {
+    "First"
+    "Second"
+}
+ANSWER 3

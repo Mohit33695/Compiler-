@@ -1,0 +1,12 @@
+QUIZ "Offline \"Demo\""
+DESCRIPTION "String with <angle> & newline\nsecond line"
+DIFFICULTY HARD
+SHUFFLE_QUESTIONS ON
+SHUFFLE_OPTIONS OFF
+
+QUESTION "Which value contains a quote?"
+OPTIONS {
+    "A \"quoted\" value"
+    "A plain value"
+}
+ANSWER 1

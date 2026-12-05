@@ -1,0 +1,9 @@
+quizforge_unit_tests 14 0.0770682
+quizforge_example_sample 16 0.0145375
+quizforge_example_easy 16 0.00439033
+quizforge_example_hard 16 0.0048248
+quizforge_generated_js_sample 16 0.00614277
+quizforge_generated_js_easy 16 0.00684072
+quizforge_generated_js_hard 16 0.00419619
+quizforge_creator_export 9 0.0320751
+---

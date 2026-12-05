@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="dark">
+    <meta name="description" content="answer">
+
+    <title>C++ FUNDAMENTALS | QuizForge</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <a class="skip-link" href="#main-content">Skip to quiz content</a>
+
+    <div class="page-shell">
+        <header class="site-header">
+            <a class="brand" href="#main-content">
+                <span class="brand-mark" aria-hidden="true">Q</span>
+                <span class="brand-copy">
+                    <span class="brand-name">QuizForge</span>
+                    <span class="brand-subtitle">Generated quiz experience</span>
+                </span>
+            </a>
+            <span class="brand-badge">Compiled with C++</span>
+        </header>
+
+        <main
+            id="main-content"
+            class="quiz-container"
+            data-question-count="15"
+            data-difficulty="EASY"
+            data-seconds-per-question="30"
+            data-total-time="450">
+
+            <!-- WELCOME SCREEN -->
+            <section
+                id="welcome-screen"
+                class="screen welcome-screen"
+                aria-labelledby="welcome-title">
+
+                <div class="welcome-hero">
+                    <p class="eyebrow">Interactive knowledge check</p>
+                    <h1 id="welcome-title" tabindex="-1">C++ FUNDAMENTALS</h1>
+                    <p class="lead">answer</p>
+                </div>
+
+                <div class="meta-grid" aria-label="Quiz overview">
+                    <div class="meta-card">
+                        <span class="meta-label">Questions</span>
+                        <strong id="meta-question-count">15</strong>
+                    </div>
+                    <div class="meta-card">
+                        <span class="meta-label">Total time</span>
+                        <strong id="meta-total-time">7 min 30 sec</strong>
+                    </div>
+                </div>
+
+                <div class="panel settings-panel">
+                    <div class="panel-heading">
+                        <div>
+                            <p class="eyebrow">BEFORE YOU BEGIN</p>
+                            <h2>How this quiz works</h2>
+                        </div>
+                        <p class="panel-note">
+                            Take your time, read each question, and review your choices before you submit.
+                        </p>
+                    </div>
+                    <p class="selection-summary" id="selection-summary"
+                       aria-live="polite">Choose one answer per question. Use Previous and Next to move through the quiz. Your answers are submitted automatically when time runs out.</p>
+
+                    <button type="button" id="start-btn"
+                            class="btn btn-primary btn-large">
+                        Start quiz <span aria-hidden="true">&rarr;</span>
+                    </button>
+                </div>
+            </section>
+
+            <!-- QUIZ SCREEN -->
+            <section
+                id="quiz-screen"
+                class="screen quiz-screen hidden"
+                aria-labelledby="question-title">
+
+                <div class="quiz-topbar">
+                    <button type="button" id="home-btn"
+                            class="btn btn-ghost">
+                        &larr; Back to welcome
+                    </button>
+
+                    <div id="timer-panel" class="timer" role="timer"
+                         aria-label="Time remaining">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"
+                             focusable="false">
+                            <path d="M12 8v4l3 2" />
+                            <circle cx="12" cy="12" r="9" />
+                        </svg>
+                        <span class="timer-label">Time left</span>
+                        <strong id="timer">00:00</strong>
+                    </div>
+                </div>
+
+                <p class="timer-notice" id="timer-notice"
+                   role="status" aria-live="polite"></p>
+
+                <div class="progress-heading">
+                    <span id="question-counter">Question 1 of 1</span>
+                    <span id="progress-percentage">0%</span>
+                </div>
+
+                <div id="progress-track" class="progress-track"
+                     role="progressbar" aria-label="Quiz progress"
+                     aria-valuemin="0" aria-valuemax="100"
+                     aria-valuenow="0">
+                    <div id="progress-bar"></div>
+                </div>
+
+                <div id="question-container" class="question-container"></div>
+
+                <div class="navigation">
+                    <button type="button" id="previous-btn"
+                            class="btn btn-secondary">
+                        &larr; Previous
+                    </button>
+
+                    <button type="button" id="next-btn"
+                            class="btn btn-primary">
+                        Next &rarr;
+                    </button>
+
+                    <button type="button" id="submit-btn"
+                            class="btn btn-primary hidden">
+                        Submit quiz
+                    </button>
+                </div>
+            </section>
+
+            <!-- RESULT SCREEN -->
+            <section
+                id="result-screen"
+                class="screen result-screen hidden"
+                aria-labelledby="result-title">
+
+                <div class="result-hero">
+                    <p class="eyebrow" id="result-eyebrow">Quiz complete</p>
+                    <h2 id="result-title" tabindex="-1">Quiz completed</h2>
+
+                    <div id="score-ring" class="score-ring"
+                         style="--score: 0" role="img"
+                         aria-label="Final score">
+                        <div class="score-content">
+                            <strong id="score-percent">0%</strong>
+                            <span id="score">0 / 0</span>
+                        </div>
+                    </div>
+
+                    <p id="result-message" class="result-message"></p>
+                </div>
+
+                <div class="stats-grid" aria-label="Result breakdown">
+                    <div class="stat stat-correct">
+                        <span class="stat-label">Correct</span>
+                        <strong id="correct-count">0</strong>
+                    </div>
+                    <div class="stat stat-incorrect">
+                        <span class="stat-label">Incorrect</span>
+                        <strong id="incorrect-count">0</strong>
+                    </div>
+                    <div class="stat stat-unanswered">
+                        <span class="stat-label">Unanswered</span>
+                        <strong id="unanswered-count">0</strong>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-label">Time taken</span>
+                        <strong id="time-taken">0s</strong>
+                    </div>
+                </div>
+
+                <div class="result-actions">
+                    <button type="button" id="restart-btn"
+                            class="btn btn-primary">
+                        Restart quiz
+                    </button>
+                    <button type="button" id="result-home-btn"
+                            class="btn btn-secondary">
+                        Back to welcome
+                    </button>
+                </div>
+
+                <section class="review" aria-labelledby="review-title">
+                    <div class="review-heading">
+                        <div>
+                            <p class="eyebrow">Review</p>
+                            <h3 id="review-title">Answer review</h3>
+                        </div>
+                        <p>Correct answers are highlighted below.</p>
+                    </div>
+                    <div id="review-list" class="review-list"></div>
+                </section>
+            </section>
+        </main>
+
+        <footer class="site-footer">
+            <span>Built with <strong>QuizForge</strong></span>
+        </footer>
+    </div>
+
+    <div id="confirm-modal" class="modal hidden" aria-hidden="true">
+        <div class="modal-backdrop" data-modal-cancel></div>
+        <div class="modal-card" role="dialog" aria-modal="true"
+             aria-labelledby="modal-title" aria-describedby="modal-body">
+            <div class="modal-icon" aria-hidden="true">?</div>
+            <h2 id="modal-title"></h2>
+            <p id="modal-body"></p>
+            <div class="modal-actions">
+                <button type="button" id="modal-cancel-btn"
+                        class="btn btn-secondary">Cancel</button>
+                <button type="button" id="modal-confirm-btn"
+                        class="btn btn-primary">Confirm</button>
+            </div>
+        </div>
+    </div>
+
+    <noscript>
+        <p class="noscript">This quiz requires JavaScript to run.</p>
+    </noscript>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

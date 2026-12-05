@@ -1,0 +1,40 @@
+// A short EASY quiz: 30 seconds per question.
+
+QUIZ "Everyday Knowledge"
+
+DESCRIPTION "A quick warm-up quiz with three general knowledge questions."
+
+DIFFICULTY EASY
+
+QUESTION "What is the capital of France?"
+
+OPTIONS {
+    "Berlin"
+    "Madrid"
+    "Paris"
+    "Rome"
+}
+
+ANSWER 3
+
+QUESTION "Which planet is known as the Red Planet?"
+
+OPTIONS {
+    "Earth"
+    "Mars"
+    "Venus"
+    "Jupiter"
+}
+
+ANSWER 2
+
+QUESTION "What does HTML stand for?"
+
+OPTIONS {
+    "HyperText Markup Language"
+    "HighText Machine Language"
+    "Hyperlink Text Management Language"
+    "Home Tool Markup Language"
+}
+
+ANSWER 1

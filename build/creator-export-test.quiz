@@ -1,0 +1,15 @@
+QUIZ "Compiler \"Basics\" <&>"
+DESCRIPTION "Escapes \\ quotes \" and a line\nbreak"
+DIFFICULTY HARD
+SHUFFLE_QUESTIONS ON
+SHUFFLE_OPTIONS OFF
+
+QUESTION "Keep \"quotes\", \\ and line\nbreaks"
+IMAGE "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+/pS8AAAAASUVORK5CYII="
+IMAGE_ALT "A tiny example image"
+OPTIONS {
+    "Correct <answer> & value"
+    "Other choice"
+}
+ANSWER 1
+

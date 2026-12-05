@@ -1,0 +1,16 @@
+QUIZ "Timer Verification"
+
+DESCRIPTION "A single-question EASY quiz used to verify warning states and automatic submission."
+
+DIFFICULTY EASY
+
+QUESTION "How many seconds are in one minute?"
+
+OPTIONS {
+    "30"
+    "60"
+    "90"
+    "120"
+}
+
+ANSWER 2

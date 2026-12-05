@@ -1,0 +1,11 @@
+QUIZ "Duplicate options demo"
+DESCRIPTION "Demonstrates duplicate options."
+DIFFICULTY HARD
+
+QUESTION "Pick one?"
+OPTIONS {
+    "First"
+    " first "
+    "Second"
+}
+ANSWER 1

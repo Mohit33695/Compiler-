@@ -1,0 +1,2 @@
+C:\msys64\ucrt64\bin\ar.exe qc libquizforge_core.a CMakeFiles/quizforge_core.dir/compiler/lexer.cpp.obj CMakeFiles/quizforge_core.dir/compiler/parser.cpp.obj CMakeFiles/quizforge_core.dir/compiler/ast.cpp.obj CMakeFiles/quizforge_core.dir/compiler/semantic.cpp.obj CMakeFiles/quizforge_core.dir/compiler/codegen.cpp.obj
+C:\msys64\ucrt64\bin\ranlib.exe libquizforge_core.a
