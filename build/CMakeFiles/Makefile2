@@ -118,12 +118,12 @@ clean: CMakeFiles/quizforge_tests.dir/clean
 CMakeFiles/quizforge_core.dir/all:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\quizforge_core.dir\build.make CMakeFiles/quizforge_core.dir/depend
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\quizforge_core.dir\build.make CMakeFiles/quizforge_core.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir="C:\Users\Mohit Gaonkar\OneDrive\Documents\Desktop\QuizForge\build\CMakeFiles" --progress-num=3,4,5,6,7,8 "Built target quizforge_core"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir="C:\Users\Mohit Gaonkar\OneDrive\Documents\Desktop\QuizForge\build\CMakeFiles" --progress-num=3,4,5,6,7,8,9,10,11,12 "Built target quizforge_core"
 .PHONY : CMakeFiles/quizforge_core.dir/all
 
 # Build rule for subdir invocation for target.
 CMakeFiles/quizforge_core.dir/rule: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start "C:\Users\Mohit Gaonkar\OneDrive\Documents\Desktop\QuizForge\build\CMakeFiles" 6
+	$(CMAKE_COMMAND) -E cmake_progress_start "C:\Users\Mohit Gaonkar\OneDrive\Documents\Desktop\QuizForge\build\CMakeFiles" 10
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\Makefile2 CMakeFiles/quizforge_core.dir/all
 	$(CMAKE_COMMAND) -E cmake_progress_start "C:\Users\Mohit Gaonkar\OneDrive\Documents\Desktop\QuizForge\build\CMakeFiles" 0
 .PHONY : CMakeFiles/quizforge_core.dir/rule
@@ -135,7 +135,7 @@ quizforge_core: CMakeFiles/quizforge_core.dir/rule
 # codegen rule for target.
 CMakeFiles/quizforge_core.dir/codegen:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\quizforge_core.dir\build.make CMakeFiles/quizforge_core.dir/codegen
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir="C:\Users\Mohit Gaonkar\OneDrive\Documents\Desktop\QuizForge\build\CMakeFiles" --progress-num=3,4,5,6,7,8 "Finished codegen for target quizforge_core"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir="C:\Users\Mohit Gaonkar\OneDrive\Documents\Desktop\QuizForge\build\CMakeFiles" --progress-num=3,4,5,6,7,8,9,10,11,12 "Finished codegen for target quizforge_core"
 .PHONY : CMakeFiles/quizforge_core.dir/codegen
 
 # clean rule for target.
@@ -155,7 +155,7 @@ CMakeFiles/quizforge.dir/all: CMakeFiles/quizforge_core.dir/all
 
 # Build rule for subdir invocation for target.
 CMakeFiles/quizforge.dir/rule: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start "C:\Users\Mohit Gaonkar\OneDrive\Documents\Desktop\QuizForge\build\CMakeFiles" 8
+	$(CMAKE_COMMAND) -E cmake_progress_start "C:\Users\Mohit Gaonkar\OneDrive\Documents\Desktop\QuizForge\build\CMakeFiles" 12
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\Makefile2 CMakeFiles/quizforge.dir/all
 	$(CMAKE_COMMAND) -E cmake_progress_start "C:\Users\Mohit Gaonkar\OneDrive\Documents\Desktop\QuizForge\build\CMakeFiles" 0
 .PHONY : CMakeFiles/quizforge.dir/rule
@@ -1078,12 +1078,12 @@ CMakeFiles/ContinuousSubmit.dir/clean:
 CMakeFiles/quizforge_tests.dir/all: CMakeFiles/quizforge_core.dir/all
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\quizforge_tests.dir\build.make CMakeFiles/quizforge_tests.dir/depend
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\quizforge_tests.dir\build.make CMakeFiles/quizforge_tests.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir="C:\Users\Mohit Gaonkar\OneDrive\Documents\Desktop\QuizForge\build\CMakeFiles" --progress-num=9,10 "Built target quizforge_tests"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir="C:\Users\Mohit Gaonkar\OneDrive\Documents\Desktop\QuizForge\build\CMakeFiles" --progress-num=13,14 "Built target quizforge_tests"
 .PHONY : CMakeFiles/quizforge_tests.dir/all
 
 # Build rule for subdir invocation for target.
 CMakeFiles/quizforge_tests.dir/rule: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start "C:\Users\Mohit Gaonkar\OneDrive\Documents\Desktop\QuizForge\build\CMakeFiles" 8
+	$(CMAKE_COMMAND) -E cmake_progress_start "C:\Users\Mohit Gaonkar\OneDrive\Documents\Desktop\QuizForge\build\CMakeFiles" 12
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\Makefile2 CMakeFiles/quizforge_tests.dir/all
 	$(CMAKE_COMMAND) -E cmake_progress_start "C:\Users\Mohit Gaonkar\OneDrive\Documents\Desktop\QuizForge\build\CMakeFiles" 0
 .PHONY : CMakeFiles/quizforge_tests.dir/rule
@@ -1095,7 +1095,7 @@ quizforge_tests: CMakeFiles/quizforge_tests.dir/rule
 # codegen rule for target.
 CMakeFiles/quizforge_tests.dir/codegen:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\quizforge_tests.dir\build.make CMakeFiles/quizforge_tests.dir/codegen
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir="C:\Users\Mohit Gaonkar\OneDrive\Documents\Desktop\QuizForge\build\CMakeFiles" --progress-num=9,10 "Finished codegen for target quizforge_tests"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir="C:\Users\Mohit Gaonkar\OneDrive\Documents\Desktop\QuizForge\build\CMakeFiles" --progress-num=13,14 "Finished codegen for target quizforge_tests"
 .PHONY : CMakeFiles/quizforge_tests.dir/codegen
 
 # clean rule for target.

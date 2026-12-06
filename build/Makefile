@@ -720,6 +720,54 @@ compiler/semantic.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\quizforge_core.dir\build.make CMakeFiles/quizforge_core.dir/compiler/semantic.cpp.s
 .PHONY : compiler/semantic.cpp.s
 
+lexer.flex.obj: lexer.flex.cpp.obj
+.PHONY : lexer.flex.obj
+
+# target to build an object file
+lexer.flex.cpp.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\quizforge_core.dir\build.make CMakeFiles/quizforge_core.dir/lexer.flex.cpp.obj
+.PHONY : lexer.flex.cpp.obj
+
+lexer.flex.i: lexer.flex.cpp.i
+.PHONY : lexer.flex.i
+
+# target to preprocess a source file
+lexer.flex.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\quizforge_core.dir\build.make CMakeFiles/quizforge_core.dir/lexer.flex.cpp.i
+.PHONY : lexer.flex.cpp.i
+
+lexer.flex.s: lexer.flex.cpp.s
+.PHONY : lexer.flex.s
+
+# target to generate assembly for a file
+lexer.flex.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\quizforge_core.dir\build.make CMakeFiles/quizforge_core.dir/lexer.flex.cpp.s
+.PHONY : lexer.flex.cpp.s
+
+parser.tab.obj: parser.tab.cpp.obj
+.PHONY : parser.tab.obj
+
+# target to build an object file
+parser.tab.cpp.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\quizforge_core.dir\build.make CMakeFiles/quizforge_core.dir/parser.tab.cpp.obj
+.PHONY : parser.tab.cpp.obj
+
+parser.tab.i: parser.tab.cpp.i
+.PHONY : parser.tab.i
+
+# target to preprocess a source file
+parser.tab.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\quizforge_core.dir\build.make CMakeFiles/quizforge_core.dir/parser.tab.cpp.i
+.PHONY : parser.tab.cpp.i
+
+parser.tab.s: parser.tab.cpp.s
+.PHONY : parser.tab.s
+
+# target to generate assembly for a file
+parser.tab.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\quizforge_core.dir\build.make CMakeFiles/quizforge_core.dir/parser.tab.cpp.s
+.PHONY : parser.tab.cpp.s
+
 tests/test_quizforge.obj: tests/test_quizforge.cpp.obj
 .PHONY : tests/test_quizforge.obj
 
@@ -802,6 +850,12 @@ help:
 	@echo ... compiler/semantic.obj
 	@echo ... compiler/semantic.i
 	@echo ... compiler/semantic.s
+	@echo ... lexer.flex.obj
+	@echo ... lexer.flex.i
+	@echo ... lexer.flex.s
+	@echo ... parser.tab.obj
+	@echo ... parser.tab.i
+	@echo ... parser.tab.s
 	@echo ... tests/test_quizforge.obj
 	@echo ... tests/test_quizforge.i
 	@echo ... tests/test_quizforge.s

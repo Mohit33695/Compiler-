@@ -1,9 +1,9 @@
-quizforge_unit_tests 14 0.0770682
-quizforge_example_sample 16 0.0145375
-quizforge_example_easy 16 0.00439033
-quizforge_example_hard 16 0.0048248
-quizforge_generated_js_sample 16 0.00614277
-quizforge_generated_js_easy 16 0.00684072
-quizforge_generated_js_hard 16 0.00419619
-quizforge_creator_export 9 0.0320751
+quizforge_unit_tests 17 0.0232548
+quizforge_example_sample 20 0.0012059
+quizforge_example_easy 20 0.00187957
+quizforge_example_hard 20 0.00224573
+quizforge_generated_js_sample 22 0.00598801
+quizforge_generated_js_easy 22 0.00343424
+quizforge_generated_js_hard 22 0.00319545
+quizforge_creator_export 13 0.0113432
 ---

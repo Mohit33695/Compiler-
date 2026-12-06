@@ -2,6 +2,20 @@ cmake_minimum_required(VERSION 3.16)
 
 project(QuizForge VERSION 1.0.0 LANGUAGES CXX)
 
+find_package(BISON 3.0 REQUIRED)
+find_package(FLEX 2.6 REQUIRED)
+
+BISON_TARGET(QuizForgeParser
+    ${CMAKE_CURRENT_SOURCE_DIR}/compiler/parser.y
+    ${CMAKE_CURRENT_BINARY_DIR}/parser.tab.cpp
+    DEFINES_FILE ${CMAKE_CURRENT_BINARY_DIR}/parser.tab.hh
+)
+FLEX_TARGET(QuizForgeLexer
+    ${CMAKE_CURRENT_SOURCE_DIR}/compiler/lexer.l
+    ${CMAKE_CURRENT_BINARY_DIR}/lexer.flex.cpp
+)
+ADD_FLEX_BISON_DEPENDENCY(QuizForgeLexer QuizForgeParser)
+
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
@@ -9,6 +23,8 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 add_library(quizforge_core STATIC
     compiler/lexer.cpp
     compiler/parser.cpp
+    ${BISON_QuizForgeParser_OUTPUTS}
+    ${FLEX_QuizForgeLexer_OUTPUTS}
     compiler/ast.cpp
     compiler/semantic.cpp
     compiler/codegen.cpp
@@ -17,6 +33,7 @@ add_library(quizforge_core STATIC
 target_include_directories(quizforge_core
     PUBLIC
         ${CMAKE_CURRENT_SOURCE_DIR}/compiler
+        ${CMAKE_CURRENT_BINARY_DIR}
 )
 
 target_compile_features(quizforge_core PUBLIC cxx_std_17)

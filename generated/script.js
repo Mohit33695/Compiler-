@@ -2,115 +2,45 @@
 
 (() => {
     const quizData = Object.freeze({
-        defaultDifficulty: "EASY",
-        shuffleQuestions: true,
-        shuffleOptions: true,
+        defaultDifficulty: "MEDIUM",
+        shuffleQuestions: false,
+        shuffleOptions: false,
         secondsPerQuestion: Object.freeze({ EASY: 30, MEDIUM: 60, HARD: 90 }),
         questions: [
             {
-                prompt: "Which of the following is the correct way to declare an integer variable in C++?",
+                prompt: "What is C++?",
                 image: "",
                 imageAlt: "",
-                options: ["int number;", "integer number;", "number int;", "declare int number;"],
+                options: ["A programming language", "A database", "An operating system", "A web browser"],
                 answer: 0
             },
             {
-                prompt: "Which symbol is used to end a statement in C++?",
+                prompt: "Which keyword declares a value that cannot be modified after initialization?",
                 image: "",
                 imageAlt: "",
-                options: [":", ";", ".", ","],
+                options: ["var", "let", "const", "static"],
+                answer: 2
+            },
+            {
+                prompt: "Which header file provides std::vector?",
+                image: "",
+                imageAlt: "",
+                options: ["\u003carray\u003e", "\u003cvector\u003e", "\u003clist\u003e", "\u003cmap\u003e"],
                 answer: 1
             },
             {
-                prompt: "Which header file is commonly used for input and output with cin and cout?",
+                prompt: "Which operator is used to access a member through a pointer?",
                 image: "",
                 imageAlt: "",
-                options: ["\u003cstring\u003e", "\u003cmath.h\u003e", "\u003ciostream\u003e", "\u003cfstream\u003e"],
+                options: [".", "::", "-\u003e", "\u0026"],
                 answer: 2
             },
             {
-                prompt: "What is the correct operator for checking equality?",
+                prompt: "What does RAII stand for in C++?",
                 image: "",
                 imageAlt: "",
-                options: ["=", "==", "!=", "==="],
-                answer: 1
-            },
-            {
-                prompt: "Which data type is used to store a single character?",
-                image: "",
-                imageAlt: "",
-                options: ["string", "int", "char", "bool"],
-                answer: 2
-            },
-            {
-                prompt: "What is the output of cout \u003c\u003c 5 + 3 * 2;?",
-                image: "",
-                imageAlt: "",
-                options: ["16", "13", "11", "10"],
-                answer: 2
-            },
-            {
-                prompt: "Which loop is guaranteed to execute its body at least once?",
-                image: "",
-                imageAlt: "",
-                options: ["for", "while", "Nested loop", "do-while"],
-                answer: 3
-            },
-            {
-                prompt: "Which keyword is used to define a class in C++?",
-                image: "",
-                imageAlt: "",
-                options: ["object", "class", "structclass", "define"],
-                answer: 1
-            },
-            {
-                prompt: "Which access specifier makes class members accessible only within the class?",
-                image: "",
-                imageAlt: "",
-                options: ["public", "protected", "private", "global"],
-                answer: 2
-            },
-            {
-                prompt: "What is the index of the first element in a C++ array?",
-                image: "",
-                imageAlt: "",
-                options: ["0", "1", "-1", "Depends on array size"],
+                options: ["Resource Acquisition Is Initialization", "Runtime Allocation Is Immediate", "Reference Assignment Is Inherited", "Recursive Access Is Isolated"],
                 answer: 0
-            },
-            {
-                prompt: "Which keyword is used to create an object dynamically?",
-                image: "",
-                imageAlt: "",
-                options: ["malloc", "create", "new", "alloc"],
-                answer: 2
-            },
-            {
-                prompt: "What does the break statement do inside a loop?",
-                image: "",
-                imageAlt: "",
-                options: ["Skips one iteration", "Exits the loop", "Restarts the loop", "Pauses the program"],
-                answer: 1
-            },
-            {
-                prompt: "Which function is the usual entry point of a C++ program?",
-                image: "",
-                imageAlt: "",
-                options: ["start()", "run()", "main()", "execute()"],
-                answer: 2
-            },
-            {
-                prompt: "Which concept allows the same function name to have different parameter lists?",
-                image: "",
-                imageAlt: "",
-                options: ["Inheritance", "Encapsulation", "Function overloading", "Abstraction"],
-                answer: 2
-            },
-            {
-                prompt: "Which operator is used to access a member through an object?",
-                image: "",
-                imageAlt: "",
-                options: ["-\u003e", ".", "::", "\u0026"],
-                answer: 1
             }
         ]
     });

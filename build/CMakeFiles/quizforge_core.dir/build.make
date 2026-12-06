@@ -68,6 +68,19 @@ include CMakeFiles/quizforge_core.dir/progress.make
 # Include the compile flags for this target's objects.
 include CMakeFiles/quizforge_core.dir/flags.make
 
+parser.tab.cpp: C:/Users/Mohit\ Gaonkar/OneDrive/Documents/Desktop/QuizForge/compiler/parser.y
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --blue --bold --progress-dir="C:\Users\Mohit Gaonkar\OneDrive\Documents\Desktop\QuizForge\build\CMakeFiles" --progress-num=$(CMAKE_PROGRESS_1) "[BISON][QuizForgeParser] Building parser with bison 3.8.2"
+	C:\msys64\ucrt64\bin\cmake.exe -E make_directory "C:/Users/Mohit Gaonkar/OneDrive/Documents/Desktop/QuizForge/build"
+	C:\msys64\usr\bin\bison.exe "--defines=C:/Users/Mohit Gaonkar/OneDrive/Documents/Desktop/QuizForge/build/parser.tab.hh" -o "C:/Users/Mohit Gaonkar/OneDrive/Documents/Desktop/QuizForge/build/parser.tab.cpp" "C:/Users/Mohit Gaonkar/OneDrive/Documents/Desktop/QuizForge/compiler/parser.y"
+
+parser.tab.hh: parser.tab.cpp
+	@$(CMAKE_COMMAND) -E touch_nocreate parser.tab.hh
+
+lexer.flex.cpp: C:/Users/Mohit\ Gaonkar/OneDrive/Documents/Desktop/QuizForge/compiler/lexer.l
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --blue --bold --progress-dir="C:\Users\Mohit Gaonkar\OneDrive\Documents\Desktop\QuizForge\build\CMakeFiles" --progress-num=$(CMAKE_PROGRESS_2) "[FLEX][QuizForgeLexer] Building scanner with flex 2.6.4"
+	cd /d C:\Users\MOHITG~1\OneDrive\DOCUME~1\Desktop\QUIZFO~1 && C:\msys64\ucrt64\bin\cmake.exe -E make_directory "C:/Users/Mohit Gaonkar/OneDrive/Documents/Desktop/QuizForge/build"
+	cd /d C:\Users\MOHITG~1\OneDrive\DOCUME~1\Desktop\QUIZFO~1 && C:\msys64\usr\bin\flex.exe "-oC:/Users/Mohit Gaonkar/OneDrive/Documents/Desktop/QuizForge/build/lexer.flex.cpp" "C:/Users/Mohit Gaonkar/OneDrive/Documents/Desktop/QuizForge/compiler/lexer.l"
+
 CMakeFiles/quizforge_core.dir/codegen:
 .PHONY : CMakeFiles/quizforge_core.dir/codegen
 
@@ -75,7 +88,7 @@ CMakeFiles/quizforge_core.dir/compiler/lexer.cpp.obj: CMakeFiles/quizforge_core.
 CMakeFiles/quizforge_core.dir/compiler/lexer.cpp.obj: CMakeFiles/quizforge_core.dir/includes_CXX.rsp
 CMakeFiles/quizforge_core.dir/compiler/lexer.cpp.obj: C:/Users/Mohit\ Gaonkar/OneDrive/Documents/Desktop/QuizForge/compiler/lexer.cpp
 CMakeFiles/quizforge_core.dir/compiler/lexer.cpp.obj: CMakeFiles/quizforge_core.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="C:\Users\Mohit Gaonkar\OneDrive\Documents\Desktop\QuizForge\build\CMakeFiles" --progress-num=$(CMAKE_PROGRESS_1) "Building CXX object CMakeFiles/quizforge_core.dir/compiler/lexer.cpp.obj"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="C:\Users\Mohit Gaonkar\OneDrive\Documents\Desktop\QuizForge\build\CMakeFiles" --progress-num=$(CMAKE_PROGRESS_3) "Building CXX object CMakeFiles/quizforge_core.dir/compiler/lexer.cpp.obj"
 	C:\msys64\ucrt64\bin\c++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/quizforge_core.dir/compiler/lexer.cpp.obj -MF CMakeFiles\quizforge_core.dir\compiler\lexer.cpp.obj.d -o CMakeFiles\quizforge_core.dir\compiler\lexer.cpp.obj -c "C:\Users\Mohit Gaonkar\OneDrive\Documents\Desktop\QuizForge\compiler\lexer.cpp"
 
 CMakeFiles/quizforge_core.dir/compiler/lexer.cpp.i: cmake_force
@@ -90,7 +103,7 @@ CMakeFiles/quizforge_core.dir/compiler/parser.cpp.obj: CMakeFiles/quizforge_core
 CMakeFiles/quizforge_core.dir/compiler/parser.cpp.obj: CMakeFiles/quizforge_core.dir/includes_CXX.rsp
 CMakeFiles/quizforge_core.dir/compiler/parser.cpp.obj: C:/Users/Mohit\ Gaonkar/OneDrive/Documents/Desktop/QuizForge/compiler/parser.cpp
 CMakeFiles/quizforge_core.dir/compiler/parser.cpp.obj: CMakeFiles/quizforge_core.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="C:\Users\Mohit Gaonkar\OneDrive\Documents\Desktop\QuizForge\build\CMakeFiles" --progress-num=$(CMAKE_PROGRESS_2) "Building CXX object CMakeFiles/quizforge_core.dir/compiler/parser.cpp.obj"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="C:\Users\Mohit Gaonkar\OneDrive\Documents\Desktop\QuizForge\build\CMakeFiles" --progress-num=$(CMAKE_PROGRESS_4) "Building CXX object CMakeFiles/quizforge_core.dir/compiler/parser.cpp.obj"
 	C:\msys64\ucrt64\bin\c++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/quizforge_core.dir/compiler/parser.cpp.obj -MF CMakeFiles\quizforge_core.dir\compiler\parser.cpp.obj.d -o CMakeFiles\quizforge_core.dir\compiler\parser.cpp.obj -c "C:\Users\Mohit Gaonkar\OneDrive\Documents\Desktop\QuizForge\compiler\parser.cpp"
 
 CMakeFiles/quizforge_core.dir/compiler/parser.cpp.i: cmake_force
@@ -101,11 +114,42 @@ CMakeFiles/quizforge_core.dir/compiler/parser.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/quizforge_core.dir/compiler/parser.cpp.s"
 	C:\msys64\ucrt64\bin\c++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S "C:\Users\Mohit Gaonkar\OneDrive\Documents\Desktop\QuizForge\compiler\parser.cpp" -o CMakeFiles\quizforge_core.dir\compiler\parser.cpp.s
 
+CMakeFiles/quizforge_core.dir/parser.tab.cpp.obj: CMakeFiles/quizforge_core.dir/flags.make
+CMakeFiles/quizforge_core.dir/parser.tab.cpp.obj: CMakeFiles/quizforge_core.dir/includes_CXX.rsp
+CMakeFiles/quizforge_core.dir/parser.tab.cpp.obj: parser.tab.cpp
+CMakeFiles/quizforge_core.dir/parser.tab.cpp.obj: CMakeFiles/quizforge_core.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="C:\Users\Mohit Gaonkar\OneDrive\Documents\Desktop\QuizForge\build\CMakeFiles" --progress-num=$(CMAKE_PROGRESS_5) "Building CXX object CMakeFiles/quizforge_core.dir/parser.tab.cpp.obj"
+	C:\msys64\ucrt64\bin\c++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/quizforge_core.dir/parser.tab.cpp.obj -MF CMakeFiles\quizforge_core.dir\parser.tab.cpp.obj.d -o CMakeFiles\quizforge_core.dir\parser.tab.cpp.obj -c "C:\Users\Mohit Gaonkar\OneDrive\Documents\Desktop\QuizForge\build\parser.tab.cpp"
+
+CMakeFiles/quizforge_core.dir/parser.tab.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/quizforge_core.dir/parser.tab.cpp.i"
+	C:\msys64\ucrt64\bin\c++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E "C:\Users\Mohit Gaonkar\OneDrive\Documents\Desktop\QuizForge\build\parser.tab.cpp" > CMakeFiles\quizforge_core.dir\parser.tab.cpp.i
+
+CMakeFiles/quizforge_core.dir/parser.tab.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/quizforge_core.dir/parser.tab.cpp.s"
+	C:\msys64\ucrt64\bin\c++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S "C:\Users\Mohit Gaonkar\OneDrive\Documents\Desktop\QuizForge\build\parser.tab.cpp" -o CMakeFiles\quizforge_core.dir\parser.tab.cpp.s
+
+CMakeFiles/quizforge_core.dir/lexer.flex.cpp.obj: CMakeFiles/quizforge_core.dir/flags.make
+CMakeFiles/quizforge_core.dir/lexer.flex.cpp.obj: CMakeFiles/quizforge_core.dir/includes_CXX.rsp
+CMakeFiles/quizforge_core.dir/lexer.flex.cpp.obj: lexer.flex.cpp
+CMakeFiles/quizforge_core.dir/lexer.flex.cpp.obj: parser.tab.hh
+CMakeFiles/quizforge_core.dir/lexer.flex.cpp.obj: CMakeFiles/quizforge_core.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="C:\Users\Mohit Gaonkar\OneDrive\Documents\Desktop\QuizForge\build\CMakeFiles" --progress-num=$(CMAKE_PROGRESS_6) "Building CXX object CMakeFiles/quizforge_core.dir/lexer.flex.cpp.obj"
+	C:\msys64\ucrt64\bin\c++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/quizforge_core.dir/lexer.flex.cpp.obj -MF CMakeFiles\quizforge_core.dir\lexer.flex.cpp.obj.d -o CMakeFiles\quizforge_core.dir\lexer.flex.cpp.obj -c "C:\Users\Mohit Gaonkar\OneDrive\Documents\Desktop\QuizForge\build\lexer.flex.cpp"
+
+CMakeFiles/quizforge_core.dir/lexer.flex.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/quizforge_core.dir/lexer.flex.cpp.i"
+	C:\msys64\ucrt64\bin\c++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E "C:\Users\Mohit Gaonkar\OneDrive\Documents\Desktop\QuizForge\build\lexer.flex.cpp" > CMakeFiles\quizforge_core.dir\lexer.flex.cpp.i
+
+CMakeFiles/quizforge_core.dir/lexer.flex.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/quizforge_core.dir/lexer.flex.cpp.s"
+	C:\msys64\ucrt64\bin\c++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S "C:\Users\Mohit Gaonkar\OneDrive\Documents\Desktop\QuizForge\build\lexer.flex.cpp" -o CMakeFiles\quizforge_core.dir\lexer.flex.cpp.s
+
 CMakeFiles/quizforge_core.dir/compiler/ast.cpp.obj: CMakeFiles/quizforge_core.dir/flags.make
 CMakeFiles/quizforge_core.dir/compiler/ast.cpp.obj: CMakeFiles/quizforge_core.dir/includes_CXX.rsp
 CMakeFiles/quizforge_core.dir/compiler/ast.cpp.obj: C:/Users/Mohit\ Gaonkar/OneDrive/Documents/Desktop/QuizForge/compiler/ast.cpp
 CMakeFiles/quizforge_core.dir/compiler/ast.cpp.obj: CMakeFiles/quizforge_core.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="C:\Users\Mohit Gaonkar\OneDrive\Documents\Desktop\QuizForge\build\CMakeFiles" --progress-num=$(CMAKE_PROGRESS_3) "Building CXX object CMakeFiles/quizforge_core.dir/compiler/ast.cpp.obj"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="C:\Users\Mohit Gaonkar\OneDrive\Documents\Desktop\QuizForge\build\CMakeFiles" --progress-num=$(CMAKE_PROGRESS_7) "Building CXX object CMakeFiles/quizforge_core.dir/compiler/ast.cpp.obj"
 	C:\msys64\ucrt64\bin\c++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/quizforge_core.dir/compiler/ast.cpp.obj -MF CMakeFiles\quizforge_core.dir\compiler\ast.cpp.obj.d -o CMakeFiles\quizforge_core.dir\compiler\ast.cpp.obj -c "C:\Users\Mohit Gaonkar\OneDrive\Documents\Desktop\QuizForge\compiler\ast.cpp"
 
 CMakeFiles/quizforge_core.dir/compiler/ast.cpp.i: cmake_force
@@ -120,7 +164,7 @@ CMakeFiles/quizforge_core.dir/compiler/semantic.cpp.obj: CMakeFiles/quizforge_co
 CMakeFiles/quizforge_core.dir/compiler/semantic.cpp.obj: CMakeFiles/quizforge_core.dir/includes_CXX.rsp
 CMakeFiles/quizforge_core.dir/compiler/semantic.cpp.obj: C:/Users/Mohit\ Gaonkar/OneDrive/Documents/Desktop/QuizForge/compiler/semantic.cpp
 CMakeFiles/quizforge_core.dir/compiler/semantic.cpp.obj: CMakeFiles/quizforge_core.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="C:\Users\Mohit Gaonkar\OneDrive\Documents\Desktop\QuizForge\build\CMakeFiles" --progress-num=$(CMAKE_PROGRESS_4) "Building CXX object CMakeFiles/quizforge_core.dir/compiler/semantic.cpp.obj"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="C:\Users\Mohit Gaonkar\OneDrive\Documents\Desktop\QuizForge\build\CMakeFiles" --progress-num=$(CMAKE_PROGRESS_8) "Building CXX object CMakeFiles/quizforge_core.dir/compiler/semantic.cpp.obj"
 	C:\msys64\ucrt64\bin\c++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/quizforge_core.dir/compiler/semantic.cpp.obj -MF CMakeFiles\quizforge_core.dir\compiler\semantic.cpp.obj.d -o CMakeFiles\quizforge_core.dir\compiler\semantic.cpp.obj -c "C:\Users\Mohit Gaonkar\OneDrive\Documents\Desktop\QuizForge\compiler\semantic.cpp"
 
 CMakeFiles/quizforge_core.dir/compiler/semantic.cpp.i: cmake_force
@@ -135,7 +179,7 @@ CMakeFiles/quizforge_core.dir/compiler/codegen.cpp.obj: CMakeFiles/quizforge_cor
 CMakeFiles/quizforge_core.dir/compiler/codegen.cpp.obj: CMakeFiles/quizforge_core.dir/includes_CXX.rsp
 CMakeFiles/quizforge_core.dir/compiler/codegen.cpp.obj: C:/Users/Mohit\ Gaonkar/OneDrive/Documents/Desktop/QuizForge/compiler/codegen.cpp
 CMakeFiles/quizforge_core.dir/compiler/codegen.cpp.obj: CMakeFiles/quizforge_core.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="C:\Users\Mohit Gaonkar\OneDrive\Documents\Desktop\QuizForge\build\CMakeFiles" --progress-num=$(CMAKE_PROGRESS_5) "Building CXX object CMakeFiles/quizforge_core.dir/compiler/codegen.cpp.obj"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="C:\Users\Mohit Gaonkar\OneDrive\Documents\Desktop\QuizForge\build\CMakeFiles" --progress-num=$(CMAKE_PROGRESS_9) "Building CXX object CMakeFiles/quizforge_core.dir/compiler/codegen.cpp.obj"
 	C:\msys64\ucrt64\bin\c++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/quizforge_core.dir/compiler/codegen.cpp.obj -MF CMakeFiles\quizforge_core.dir\compiler\codegen.cpp.obj.d -o CMakeFiles\quizforge_core.dir\compiler\codegen.cpp.obj -c "C:\Users\Mohit Gaonkar\OneDrive\Documents\Desktop\QuizForge\compiler\codegen.cpp"
 
 CMakeFiles/quizforge_core.dir/compiler/codegen.cpp.i: cmake_force
@@ -150,6 +194,8 @@ CMakeFiles/quizforge_core.dir/compiler/codegen.cpp.s: cmake_force
 quizforge_core_OBJECTS = \
 "CMakeFiles/quizforge_core.dir/compiler/lexer.cpp.obj" \
 "CMakeFiles/quizforge_core.dir/compiler/parser.cpp.obj" \
+"CMakeFiles/quizforge_core.dir/parser.tab.cpp.obj" \
+"CMakeFiles/quizforge_core.dir/lexer.flex.cpp.obj" \
 "CMakeFiles/quizforge_core.dir/compiler/ast.cpp.obj" \
 "CMakeFiles/quizforge_core.dir/compiler/semantic.cpp.obj" \
 "CMakeFiles/quizforge_core.dir/compiler/codegen.cpp.obj"
@@ -159,12 +205,14 @@ quizforge_core_EXTERNAL_OBJECTS =
 
 libquizforge_core.a: CMakeFiles/quizforge_core.dir/compiler/lexer.cpp.obj
 libquizforge_core.a: CMakeFiles/quizforge_core.dir/compiler/parser.cpp.obj
+libquizforge_core.a: CMakeFiles/quizforge_core.dir/parser.tab.cpp.obj
+libquizforge_core.a: CMakeFiles/quizforge_core.dir/lexer.flex.cpp.obj
 libquizforge_core.a: CMakeFiles/quizforge_core.dir/compiler/ast.cpp.obj
 libquizforge_core.a: CMakeFiles/quizforge_core.dir/compiler/semantic.cpp.obj
 libquizforge_core.a: CMakeFiles/quizforge_core.dir/compiler/codegen.cpp.obj
 libquizforge_core.a: CMakeFiles/quizforge_core.dir/build.make
 libquizforge_core.a: CMakeFiles/quizforge_core.dir/link.txt
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir="C:\Users\Mohit Gaonkar\OneDrive\Documents\Desktop\QuizForge\build\CMakeFiles" --progress-num=$(CMAKE_PROGRESS_6) "Linking CXX static library libquizforge_core.a"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir="C:\Users\Mohit Gaonkar\OneDrive\Documents\Desktop\QuizForge\build\CMakeFiles" --progress-num=$(CMAKE_PROGRESS_10) "Linking CXX static library libquizforge_core.a"
 	$(CMAKE_COMMAND) -P CMakeFiles\quizforge_core.dir\cmake_clean_target.cmake
 	$(CMAKE_COMMAND) -E cmake_link_script CMakeFiles\quizforge_core.dir\link.txt --verbose=$(VERBOSE)
 
@@ -176,7 +224,9 @@ CMakeFiles/quizforge_core.dir/clean:
 	$(CMAKE_COMMAND) -P CMakeFiles\quizforge_core.dir\cmake_clean.cmake
 .PHONY : CMakeFiles/quizforge_core.dir/clean
 
-CMakeFiles/quizforge_core.dir/depend:
+CMakeFiles/quizforge_core.dir/depend: lexer.flex.cpp
+CMakeFiles/quizforge_core.dir/depend: parser.tab.cpp
+CMakeFiles/quizforge_core.dir/depend: parser.tab.hh
 	$(CMAKE_COMMAND) -E cmake_depends "MinGW Makefiles" "C:\Users\Mohit Gaonkar\OneDrive\Documents\Desktop\QuizForge" "C:\Users\Mohit Gaonkar\OneDrive\Documents\Desktop\QuizForge" "C:\Users\Mohit Gaonkar\OneDrive\Documents\Desktop\QuizForge\build" "C:\Users\Mohit Gaonkar\OneDrive\Documents\Desktop\QuizForge\build" "C:\Users\Mohit Gaonkar\OneDrive\Documents\Desktop\QuizForge\build\CMakeFiles\quizforge_core.dir\DependInfo.cmake" "--color=$(COLOR)" quizforge_core
 .PHONY : CMakeFiles/quizforge_core.dir/depend
 

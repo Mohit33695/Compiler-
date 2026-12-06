@@ -18,7 +18,7 @@
         "add-question", "editor-heading", "move-up", "move-down", "delete-question",
         "empty-state", "question-editor", "question-number", "question-prompt",
         "options-list", "add-option", "validation-panel", "preview-button",
-        "export-button", "workflow-export", "preview-dialog", "close-preview",
+        "export-button", "workflow-export", "workflow-hint", "preview-dialog", "close-preview",
         "preview-content", "preview-settings", "toast"
         , "import-questions", "import-dialog", "close-import", "cancel-import",
         "import-file", "import-text", "import-summary", "analyze-import", "confirm-import",
@@ -26,6 +26,13 @@
         "question-image-alt", "remove-question-image", "hero-question-count",
         "hero-ready-count", "hero-time", "hero-progress-label", "hero-progress-fill"
     ].map((id) => [id.replaceAll("-", ""), document.getElementById(id)]));
+
+    const localRunner = window.location.protocol === "http:" && ["127.0.0.1", "localhost"].includes(window.location.hostname);
+    if (localRunner) {
+        elements.exportbutton.textContent = "Export & Open";
+        elements.workflowexport.textContent = "Export & Open";
+        elements.workflowhint.textContent = "Export the quiz and open the learner page automatically. A shareable ZIP is saved in generated/.";
+    }
 
     let quiz = loadDraft();
     let selectedQuestion = quiz.questions.length ? 0 : -1;
@@ -311,6 +318,24 @@
             elements.validationpanel.scrollIntoView({ behavior: "smooth", block: "center" });
             return;
         }
+        if (window.location.protocol === "http:" && ["127.0.0.1", "localhost"].includes(window.location.hostname)) {
+            const quizWindow = window.open("about:blank", "_blank");
+            fetch("/api/compile", {
+                method: "POST",
+                headers: { "Content-Type": "text/plain;charset=utf-8" },
+                body: serializeQuiz()
+            }).then(async (response) => {
+                const result = await response.json();
+                if (!response.ok) throw new Error(result.error || "Quiz compilation failed.");
+                if (quizWindow) quizWindow.location.href = result.url;
+                else window.location.href = result.url;
+                showToast(`Quiz opened. Share the generated/${result.slug}.zip file with students.`);
+            }).catch((error) => {
+                if (quizWindow) quizWindow.close();
+                showToast(error.message || "Could not compile the quiz. Check that QuizForge Runner is open.");
+            });
+            return;
+        }
         const file = new Blob([serializeQuiz()], { type: "text/plain;charset=utf-8" });
         const url = URL.createObjectURL(file);
         const link = document.createElement("a");
@@ -320,7 +345,7 @@
         link.click();
         link.remove();
         URL.revokeObjectURL(url);
-        showToast("Quiz file downloaded. Compile it with QuizForge to create the learner quiz.");
+        showToast("Quiz file downloaded. Start QuizForge Runner to compile and open it automatically.");
     }
 
     function previewQuiz() {

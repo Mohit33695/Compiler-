@@ -61,7 +61,7 @@ The compiler itself is a console program. It reports each phase, optionally prin
 ### Compiler
 
 - **Lexer** — UTF-8 BOM handling, CRLF support, `//`, `#`, and `/* … */` comments, quoted strings with `\" \\ \n \t \r` escapes, numbers, identifiers, keywords, braces, and precise lexical errors.
-- **Parser** — recursive descent with location-aware grammar errors; validates keywords, braces, option blocks, numeric answers, and trailing content; defaults `DIFFICULTY` to `MEDIUM` when omitted.
+- **Parser** — Bison-generated grammar with source-aware syntax errors; validates keywords, braces, option blocks, numeric answers, and trailing content; defaults `DIFFICULTY` to `MEDIUM` when omitted.
 - **AST** — `Quiz` and `Question` records with source locations, plus a readable AST printer (`--ast`, enabled by default).
 - **Semantic analyzer** — checks blank/description/title fields, question prompts, at least two options per question, answer range, invalid difficulty, empty quizzes, blank options, and case-insensitive duplicate options.
 - **Code generator** — emits HTML/CSS/JS, computes the time budget, escapes data for both HTML and JavaScript contexts, and verifies that the three output files exist.
@@ -93,7 +93,7 @@ The compiler itself is a console program. It reports each phase, optionally prin
 | Layer | Technology |
 | --- | --- |
 | Compiler language | C++17 (tested with MinGW GCC 16.2.0 and Clang/GCC-compatible flags) |
-| Build system | CMake ≥ 3.16, CTest |
+| Build system | CMake ≥ 3.16, Flex ≥ 2.6, Bison ≥ 3.0, CTest |
 | Testing | Custom C++ assertion harness + CTest integration tests + `node --check` on generated JS |
 | Generated frontend | Semantic HTML5, modern CSS (custom properties, grid/flex, media queries), vanilla ES2015+ JavaScript |
 | Runtime dependencies | None; the generated application is plain HTML/CSS/JS |
@@ -105,8 +105,8 @@ The compiler itself is a console program. It reports each phase, optionally prin
 ```mermaid
 flowchart LR
     subgraph Compile["Compile time (C++17)"]
-        S["examples/*.quiz<br/>source text"] --> L["Lexer<br/>compiler/lexer.cpp<br/>tokens + locations"]
-        L --> P["Parser<br/>compiler/parser.cpp<br/>Quiz AST"]
+        S["examples/*.quiz<br/>source text"] --> L["Flex scanner<br/>compiler/lexer.l<br/>tokens + locations"]
+        L --> P["Bison parser<br/>compiler/parser.y<br/>Quiz AST"]
         P --> M["SemanticAnalyzer<br/>compiler/semantic.cpp<br/>error list"]
         M -->|"no errors"| A["printQuiz<br/>compiler/ast.cpp<br/>optional AST dump"]
         A --> C["CodeGenerator<br/>compiler/codegen.cpp<br/>escape + emit"]
@@ -153,26 +153,18 @@ flowchart TD
 
 ## Workflow
 
-### Create a quiz without writing `.quiz` by hand
+### Create, open, and share a quiz
 
-Open `creator.html` in a browser. Creator Studio works offline, saves the current draft in that browser, and lets you add, edit, remove, and reorder questions and answer choices. Use **Paste or import MCQs** to paste question text or load a `.txt`/`.md` file. It recognizes numbered questions, lettered choices (`A)`, `- A)`, or `(A)`), inline correct markers (`*` or `[x]`), `Answer: B` lines, and answer-key tables in Markdown. Inline code marks are removed from the imported question text. It shows what it recognized; review imported answers before exporting. Set difficulty and shuffle behavior, preview the learner view, then choose **Download .quiz**. The dashboard validates the source data and emits the existing compiler format. The dashboard does not launch the C++ compiler; after export, compile the downloaded file with the existing CLI command shown below, then open the generated `output/index.html`.
+On Windows, build the project once, then double-click `run_quizforge.bat`. It starts a local runner and opens Creator Studio in your browser. Create your quiz and click **Export & Open**; QuizForge compiles it and opens the learner page automatically. The compiled site and a shareable ZIP are saved under `generated/`. Send `generated/<quiz-name>.zip` to students through your class platform. They unzip it and open `index.html`; the ZIP contains the HTML, CSS, and JavaScript files together.
 
-The browser draft is stored locally on the current device. Download the `.quiz` file to keep a portable copy or move it to another computer. There are no accounts, network calls, or remote storage.
-
-For example, after placing the downloaded file in the project folder, run:
-
-```powershell
-.\build\quizforge.exe .\My-Quiz.quiz --output .\generated --no-ast
-```
-
-Then open `generated/index.html` to take the quiz.
+The runner requires Python 3, Flex, Bison, CMake, and a C++17 compiler. It listens only on this laptop at `127.0.0.1`; it does not publish the quiz to the internet. To share a link outside your laptop, upload the generated site files to a static web host.
 
 The CLI always runs the same five phases and labels them in verbose output:
 
 | Phase | Component | Responsibility |
 | --- | --- | --- |
 | 1/5 | Lexer | Scan source into tokens; report illegal characters, bad escapes, unterminated strings/comments with line and column. |
-| 2/5 | Parser | Build the `Quiz` AST using recursive descent; report expected keywords, strings, numbers, and braces. |
+| 2/5 | Parser | Build the `Quiz` AST using the Bison grammar; report syntax errors with source locations. |
 | 3/5 | Semantic analyzer | Validate meaning; collect all human-readable errors and abort before writing output. |
 | 4/5 | AST output | Print the parsed quiz with source locations and `[CORRECT]` markers, unless `--no-ast` is used. |
 | 5/5 | Code generation | Compute timer values, emit the three files, confirm they exist, and print the compilation summary. |
@@ -191,10 +183,14 @@ QuizForge/
 ├── creator.css                 # Creator Studio styling
 ├── creator.js                  # Dashboard interactions and local drafts
 ├── creator-core.js             # Shared .quiz serializer
+├── quizforge_runner.py         # Local Creator-to-compiler bridge and ZIP packaging
+├── run_quizforge.bat           # Starts the runner and opens Creator Studio
 ├── compiler/
 │   ├── token.h                 # TokenType enum and Token { type, lexeme, line, column }
-│   ├── lexer.h / lexer.cpp     # Tokenization, comments, escapes, BOM, locations
-│   ├── parser.h / parser.cpp   # Recursive-descent grammar and syntax errors
+│   ├── lexer.l                 # Flex scanner rules, comments, escapes, locations
+│   ├── lexer.h / lexer.cpp     # Scanner wrapper and token utilities
+│   ├── parser.y                # Bison grammar and Quiz AST construction
+│   ├── parser.h / parser.cpp   # Parser wrapper and error formatting
 │   ├── ast.h / ast.cpp         # Quiz/Question data model and AST printer
 │   ├── semantic.h / semantic.cpp     # Meaning checks and duplicate detection
 │   ├── codegen.h / codegen.cpp       # HTML/CSS/JS generation, escaping, timers
@@ -215,7 +211,7 @@ QuizForge/
 └── build/                      # CMake build tree and test artifacts
 ```
 
-`compiler/lexer.cpp`, `parser.cpp`, `ast.cpp`, `semantic.cpp`, and `codegen.cpp` are compiled into a static `quizforge_core` library. Both `quizforge` and `quizforge_tests` link against it, so the tests exercise the exact code used by the compiler.
+`compiler/lexer.l` and `compiler/parser.y` are the Flex and Bison source grammars. CMake generates the scanner and parser into the build directory; those generated files are compiled with `compiler/lexer.cpp` and `compiler/parser.cpp` into `quizforge_core`. Both `quizforge` and `quizforge_tests` link against that library.
 
 ---
 
@@ -284,17 +280,18 @@ ANSWER 2
 
 - A C++17 compiler (GCC/MinGW, Clang, or MSVC).
 - CMake 3.16 or newer.
+- Flex 2.6 or newer and Bison 3.0 or newer (CMake generates the scanner and parser during the build).
+- Python 3 (used by the one-click local Creator Studio runner).
 - Node.js is **optional**; if found, CMake adds `node --check` tests for the generated JavaScript.
-- Python 3 is optional, for serving the generated application over HTTP.
 
-### Windows (PowerShell, from the repository root)
+### Windows (MSYS2 with UCRT64 CMake/compiler)
 
-```powershell
-cmake -S . -B build
-cmake --build build --parallel
-ctest --test-dir build --output-on-failure
-
-.\build\quizforge.exe .\examples\sample.quiz
+```sh
+export PATH="/ucrt64/bin:$PATH"
+/ucrt64/bin/cmake.exe -S . -B build
+/ucrt64/bin/cmake.exe --build build --parallel 1
+/ucrt64/bin/ctest.exe --test-dir build --output-on-failure
+./run_quizforge.bat
 ```
 
 ### Linux / macOS (from the repository root)

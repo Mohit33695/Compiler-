@@ -1,0 +1,141 @@
+QUIZ "C++ Fundamentals"
+DESCRIPTION "This is CCA-1"
+DIFFICULTY EASY
+SHUFFLE_QUESTIONS OFF
+SHUFFLE_OPTIONS OFF
+
+QUESTION "Which symbol is used to end a statement in C++?"
+OPTIONS {
+    ":"
+    ";"
+    "."
+    ","
+}
+ANSWER 2
+
+QUESTION "Which header file is commonly used for input and output with cin and cout?"
+OPTIONS {
+    "<string>"
+    "<math.h>"
+    "<iostream>"
+    "<fstream>"
+}
+ANSWER 3
+
+QUESTION "What is the correct operator for checking equality?"
+OPTIONS {
+    "="
+    "=="
+    "!="
+    "==="
+}
+ANSWER 2
+
+QUESTION "Which of the following is the correct way to declare an integer variable in C++?"
+OPTIONS {
+    "int number;"
+    "integer number;"
+    "number int;"
+    "declare int number;"
+}
+ANSWER 1
+
+QUESTION "Which data type is used to store a single character?"
+OPTIONS {
+    "string"
+    "int"
+    "char"
+    "bool"
+}
+ANSWER 3
+
+QUESTION "What is the output of cout << 5 + 3 * 2;?"
+OPTIONS {
+    "16"
+    "13"
+    "11"
+    "10"
+}
+ANSWER 3
+
+QUESTION "Which loop is guaranteed to execute its body at least once?"
+OPTIONS {
+    "for"
+    "while"
+    "Nested loop"
+    "do-while"
+}
+ANSWER 4
+
+QUESTION "Which keyword is used to define a class in C++?"
+OPTIONS {
+    "object"
+    "class"
+    "structclass"
+    "define"
+}
+ANSWER 2
+
+QUESTION "Which access specifier makes class members accessible only within the class?"
+OPTIONS {
+    "public"
+    "protected"
+    "private"
+    "global"
+}
+ANSWER 3
+
+QUESTION "What is the index of the first element in a C++ array?"
+OPTIONS {
+    "0"
+    "1"
+    "-1"
+    "Depends on array size"
+}
+ANSWER 1
+
+QUESTION "Which keyword is used to create an object dynamically?"
+OPTIONS {
+    "malloc"
+    "create"
+    "new"
+    "alloc"
+}
+ANSWER 3
+
+QUESTION "What does the break statement do inside a loop?"
+OPTIONS {
+    "Skips one iteration"
+    "Exits the loop"
+    "Restarts the loop"
+    "Pauses the program"
+}
+ANSWER 2
+
+QUESTION "Which function is the usual entry point of a C++ program?"
+OPTIONS {
+    "start()"
+    "run()"
+    "main()"
+    "execute()"
+}
+ANSWER 3
+
+QUESTION "Which concept allows the same function name to have different parameter lists?"
+OPTIONS {
+    "Inheritance"
+    "Encapsulation"
+    "Function overloading"
+    "Abstraction"
+}
+ANSWER 3
+
+QUESTION "Which operator is used to access a member through an object?"
+OPTIONS {
+    "->"
+    "."
+    "::"
+    "&"
+}
+ANSWER 2
+

@@ -1,10 +1,10 @@
-Start testing: Dec 05 10:28 India Standard Time
+Start testing: Dec 06 18:55 India Standard Time
 ----------------------------------------------------------
 1/8 Testing: quizforge_unit_tests
 1/8 Test: quizforge_unit_tests
 Command: "C:/Users/Mohit Gaonkar/OneDrive/Documents/Desktop/QuizForge/build/quizforge_tests.exe"
 Directory: C:/Users/Mohit Gaonkar/OneDrive/Documents/Desktop/QuizForge/build
-"quizforge_unit_tests" start time: Dec 05 10:28 India Standard Time
+"quizforge_unit_tests" start time: Dec 06 18:55 India Standard Time
 Output:
 ----------------------------------------------------------
 ========================================
@@ -90,25 +90,25 @@ Output:
 Assertions: 148  Failures: 0
 RESULT: ALL TESTS PASSED
 <end of output>
-Test time =   1.08 sec
+Test time =   0.40 sec
 ----------------------------------------------------------
 Test Passed.
-"quizforge_unit_tests" end time: Dec 05 10:28 India Standard Time
-"quizforge_unit_tests" time elapsed: 00:00:01
+"quizforge_unit_tests" end time: Dec 06 18:55 India Standard Time
+"quizforge_unit_tests" time elapsed: 00:00:00
 ----------------------------------------------------------
 
 2/8 Testing: quizforge_example_sample
 2/8 Test: quizforge_example_sample
 Command: "C:/Users/Mohit Gaonkar/OneDrive/Documents/Desktop/QuizForge/build/quizforge.exe" "C:/Users/Mohit Gaonkar/OneDrive/Documents/Desktop/QuizForge/examples/sample.quiz" "--output" "C:/Users/Mohit Gaonkar/OneDrive/Documents/Desktop/QuizForge/build/test-output-sample" "--no-ast" "--quiet"
 Directory: C:/Users/Mohit Gaonkar/OneDrive/Documents/Desktop/QuizForge/build
-"quizforge_example_sample" start time: Dec 05 10:28 India Standard Time
+"quizforge_example_sample" start time: Dec 06 18:55 India Standard Time
 Output:
 ----------------------------------------------------------
 <end of output>
-Test time =   0.23 sec
+Test time =   0.02 sec
 ----------------------------------------------------------
 Test Passed.
-"quizforge_example_sample" end time: Dec 05 10:28 India Standard Time
+"quizforge_example_sample" end time: Dec 06 18:55 India Standard Time
 "quizforge_example_sample" time elapsed: 00:00:00
 ----------------------------------------------------------
 
@@ -116,14 +116,14 @@ Test Passed.
 3/8 Test: quizforge_example_easy
 Command: "C:/Users/Mohit Gaonkar/OneDrive/Documents/Desktop/QuizForge/build/quizforge.exe" "C:/Users/Mohit Gaonkar/OneDrive/Documents/Desktop/QuizForge/examples/easy.quiz" "--output" "C:/Users/Mohit Gaonkar/OneDrive/Documents/Desktop/QuizForge/build/test-output-easy" "--no-ast" "--quiet"
 Directory: C:/Users/Mohit Gaonkar/OneDrive/Documents/Desktop/QuizForge/build
-"quizforge_example_easy" start time: Dec 05 10:28 India Standard Time
+"quizforge_example_easy" start time: Dec 06 18:55 India Standard Time
 Output:
 ----------------------------------------------------------
 <end of output>
-Test time =   0.07 sec
+Test time =   0.04 sec
 ----------------------------------------------------------
 Test Passed.
-"quizforge_example_easy" end time: Dec 05 10:28 India Standard Time
+"quizforge_example_easy" end time: Dec 06 18:55 India Standard Time
 "quizforge_example_easy" time elapsed: 00:00:00
 ----------------------------------------------------------
 
@@ -131,14 +131,14 @@ Test Passed.
 4/8 Test: quizforge_example_hard
 Command: "C:/Users/Mohit Gaonkar/OneDrive/Documents/Desktop/QuizForge/build/quizforge.exe" "C:/Users/Mohit Gaonkar/OneDrive/Documents/Desktop/QuizForge/examples/hard.quiz" "--output" "C:/Users/Mohit Gaonkar/OneDrive/Documents/Desktop/QuizForge/build/test-output-hard" "--no-ast" "--quiet"
 Directory: C:/Users/Mohit Gaonkar/OneDrive/Documents/Desktop/QuizForge/build
-"quizforge_example_hard" start time: Dec 05 10:28 India Standard Time
+"quizforge_example_hard" start time: Dec 06 18:55 India Standard Time
 Output:
 ----------------------------------------------------------
 <end of output>
-Test time =   0.08 sec
+Test time =   0.04 sec
 ----------------------------------------------------------
 Test Passed.
-"quizforge_example_hard" end time: Dec 05 10:28 India Standard Time
+"quizforge_example_hard" end time: Dec 06 18:55 India Standard Time
 "quizforge_example_hard" time elapsed: 00:00:00
 ----------------------------------------------------------
 
@@ -146,14 +146,14 @@ Test Passed.
 5/8 Test: quizforge_generated_js_sample
 Command: "C:/Program Files/nodejs/node.exe" "--check" "C:/Users/Mohit Gaonkar/OneDrive/Documents/Desktop/QuizForge/build/test-output-sample/script.js"
 Directory: C:/Users/Mohit Gaonkar/OneDrive/Documents/Desktop/QuizForge/build
-"quizforge_generated_js_sample" start time: Dec 05 10:28 India Standard Time
+"quizforge_generated_js_sample" start time: Dec 06 18:55 India Standard Time
 Output:
 ----------------------------------------------------------
 <end of output>
-Test time =   0.10 sec
+Test time =   0.13 sec
 ----------------------------------------------------------
 Test Passed.
-"quizforge_generated_js_sample" end time: Dec 05 10:28 India Standard Time
+"quizforge_generated_js_sample" end time: Dec 06 18:55 India Standard Time
 "quizforge_generated_js_sample" time elapsed: 00:00:00
 ----------------------------------------------------------
 
@@ -161,14 +161,14 @@ Test Passed.
 6/8 Test: quizforge_generated_js_easy
 Command: "C:/Program Files/nodejs/node.exe" "--check" "C:/Users/Mohit Gaonkar/OneDrive/Documents/Desktop/QuizForge/build/test-output-easy/script.js"
 Directory: C:/Users/Mohit Gaonkar/OneDrive/Documents/Desktop/QuizForge/build
-"quizforge_generated_js_easy" start time: Dec 05 10:28 India Standard Time
+"quizforge_generated_js_easy" start time: Dec 06 18:55 India Standard Time
 Output:
 ----------------------------------------------------------
 <end of output>
-Test time =   0.11 sec
+Test time =   0.08 sec
 ----------------------------------------------------------
 Test Passed.
-"quizforge_generated_js_easy" end time: Dec 05 10:28 India Standard Time
+"quizforge_generated_js_easy" end time: Dec 06 18:55 India Standard Time
 "quizforge_generated_js_easy" time elapsed: 00:00:00
 ----------------------------------------------------------
 
@@ -176,14 +176,14 @@ Test Passed.
 7/8 Test: quizforge_generated_js_hard
 Command: "C:/Program Files/nodejs/node.exe" "--check" "C:/Users/Mohit Gaonkar/OneDrive/Documents/Desktop/QuizForge/build/test-output-hard/script.js"
 Directory: C:/Users/Mohit Gaonkar/OneDrive/Documents/Desktop/QuizForge/build
-"quizforge_generated_js_hard" start time: Dec 05 10:28 India Standard Time
+"quizforge_generated_js_hard" start time: Dec 06 18:55 India Standard Time
 Output:
 ----------------------------------------------------------
 <end of output>
 Test time =   0.07 sec
 ----------------------------------------------------------
 Test Passed.
-"quizforge_generated_js_hard" end time: Dec 05 10:28 India Standard Time
+"quizforge_generated_js_hard" end time: Dec 06 18:55 India Standard Time
 "quizforge_generated_js_hard" time elapsed: 00:00:00
 ----------------------------------------------------------
 
@@ -191,16 +191,16 @@ Test Passed.
 8/8 Test: quizforge_creator_export
 Command: "C:/Program Files/nodejs/node.exe" "C:/Users/Mohit Gaonkar/OneDrive/Documents/Desktop/QuizForge/tests/test_creator_export.js" "C:/Users/Mohit Gaonkar/OneDrive/Documents/Desktop/QuizForge/build/quizforge.exe" "C:/Users/Mohit Gaonkar/OneDrive/Documents/Desktop/QuizForge/build"
 Directory: C:/Users/Mohit Gaonkar/OneDrive/Documents/Desktop/QuizForge/build
-"quizforge_creator_export" start time: Dec 05 10:28 India Standard Time
+"quizforge_creator_export" start time: Dec 06 18:55 India Standard Time
 Output:
 ----------------------------------------------------------
 Creator serialization compiled; escaping and creator-locked settings verified.
 <end of output>
-Test time =   0.29 sec
+Test time =   0.15 sec
 ----------------------------------------------------------
 Test Passed.
-"quizforge_creator_export" end time: Dec 05 10:28 India Standard Time
+"quizforge_creator_export" end time: Dec 06 18:55 India Standard Time
 "quizforge_creator_export" time elapsed: 00:00:00
 ----------------------------------------------------------
 
-End testing: Dec 05 10:28 India Standard Time
+End testing: Dec 06 18:55 India Standard Time

@@ -112,18 +112,4 @@ CMakeFiles/quizforge_core.dir/compiler/lexer.cpp.obj: \
  C:/msys64/ucrt64/include/c++/16.2.0/bits/stl_uninitialized.h \
  C:/msys64/ucrt64/include/c++/16.2.0/bits/stl_vector.h \
  C:/msys64/ucrt64/include/c++/16.2.0/bits/stl_bvector.h \
- C:/msys64/ucrt64/include/c++/16.2.0/bits/vector.tcc \
- C:/msys64/ucrt64/include/c++/16.2.0/stdexcept \
- C:/msys64/ucrt64/include/c++/16.2.0/exception \
- C:/msys64/ucrt64/include/c++/16.2.0/bits/exception_ptr.h \
- C:/msys64/ucrt64/include/c++/16.2.0/bits/cxxabi_init_exception.h \
- C:/msys64/ucrt64/include/c++/16.2.0/typeinfo \
- C:/msys64/ucrt64/include/c++/16.2.0/bits/nested_exception.h \
- C:/msys64/ucrt64/include/c++/16.2.0/bits/stdexcept_except.h \
- C:/msys64/ucrt64/include/c++/16.2.0/unordered_map \
- C:/msys64/ucrt64/include/c++/16.2.0/bits/unordered_map.h \
- C:/msys64/ucrt64/include/c++/16.2.0/bits/hashtable.h \
- C:/msys64/ucrt64/include/c++/16.2.0/bits/hashtable_policy.h \
- C:/msys64/ucrt64/include/c++/16.2.0/ext/aligned_buffer.h \
- C:/msys64/ucrt64/include/c++/16.2.0/bits/enable_special_members.h \
- C:/msys64/ucrt64/include/c++/16.2.0/bits/node_handle.h
+ C:/msys64/ucrt64/include/c++/16.2.0/bits/vector.tcc

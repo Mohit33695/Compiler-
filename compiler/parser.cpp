@@ -1,373 +1,64 @@
 #include "parser.h"
-
-#include <climits>
+#include "parser.tab.hh"
 #include <stdexcept>
-#include <string>
 
-using namespace std;
-
-namespace {
-
-string locationOf(const Token& token) {
-    return "line " + to_string(token.line) +
-           ", column " + to_string(token.column);
-}
-
-string describeToken(const Token& token) {
-
+int yylex(yy::parser::semantic_type* value, const std::vector<Token>& tokens, std::size_t& cursor) {
+    const Token token = cursor < tokens.size() ? tokens[cursor++] : Token{TokenType::END_OF_FILE, "", 1, 1};
+    value->emplace<Token>(token);
+    using T = TokenType;
     switch (token.type) {
-
-        case TokenType::END_OF_FILE:
-            return "end of file";
-
-        case TokenType::STRING: {
-            string text = token.lexeme;
-            if (text.size() > 42) {
-                text = text.substr(0, 39) + "...\"";
-            }
-            return "string " + text;
-        }
-
-        case TokenType::NUMBER:
-            return "number " + token.lexeme;
-
-        case TokenType::IDENTIFIER:
-            return "identifier '" + token.lexeme + "'";
-
-        case TokenType::LEFT_BRACE:
-            return "'{'";
-
-        case TokenType::RIGHT_BRACE:
-            return "'}'";
-
-        default:
-            return "'" + token.lexeme + "'";
+        case T::QUIZ: return yy::parser::token::QUIZ;
+        case T::DESCRIPTION: return yy::parser::token::DESCRIPTION;
+        case T::DIFFICULTY: return yy::parser::token::DIFFICULTY;
+        case T::SHUFFLE_QUESTIONS: return yy::parser::token::SHUFFLE_QUESTIONS;
+        case T::SHUFFLE_OPTIONS: return yy::parser::token::SHUFFLE_OPTIONS;
+        case T::IMAGE: return yy::parser::token::IMAGE;
+        case T::IMAGE_ALT: return yy::parser::token::IMAGE_ALT;
+        case T::ON: return yy::parser::token::ON;
+        case T::OFF: return yy::parser::token::OFF;
+        case T::EASY: return yy::parser::token::EASY;
+        case T::MEDIUM: return yy::parser::token::MEDIUM;
+        case T::HARD: return yy::parser::token::HARD;
+        case T::QUESTION: return yy::parser::token::QUESTION;
+        case T::OPTIONS: return yy::parser::token::OPTIONS;
+        case T::ANSWER: return yy::parser::token::ANSWER;
+        case T::STRING: return yy::parser::token::STRING;
+        case T::NUMBER: return yy::parser::token::NUMBER;
+        case T::IDENTIFIER: return yy::parser::token::IDENTIFIER;
+        case T::LEFT_BRACE: return yy::parser::token::LBRACE;
+        case T::RIGHT_BRACE: return yy::parser::token::RBRACE;
+        case T::END_OF_FILE: return 0;
     }
+    return 0;
 }
 
-[[noreturn]] void fail(const Token& token, const string& message) {
-    throw runtime_error(
-        "Parser Error at " + locationOf(token) + ": " + message
-    );
-}
+Parser::Parser(const std::vector<Token>& input) : tokens(input) {}
 
-string unescapeString(const string& raw) {
-
-    string result;
-    result.reserve(raw.size());
-
-    for (size_t i = 0; i < raw.size(); i++) {
-
-        char c = raw[i];
-
-        if (c != '\\' || i + 1 >= raw.size()) {
-            result += c;
-            continue;
-        }
-
-        char escaped = raw[++i];
-
-        switch (escaped) {
-            case 'n': result += '\n'; break;
-            case 't': result += '\t'; break;
-            case 'r': result += '\r'; break;
-            case '"': result += '"'; break;
-            case '\\': result += '\\'; break;
-            default:
-                // The lexer validates escape sequences, so this path is
-                // only a safety net.
-                result += escaped;
-                break;
-        }
+Quiz Parser::parse() {
+    std::size_t cursor = 0;
+    Quiz result;
+    std::string error;
+    yy::parser generated(tokens, cursor, result, error);
+    if (generated.parse() != 0) {
+        std::size_t at = cursor ? cursor - 1 : 0;
+        if (at >= tokens.size()) at = tokens.empty() ? 0 : tokens.size() - 1;
+        Token token = tokens.empty() ? Token{TokenType::END_OF_FILE, "", 1, 1} : tokens[at];
+        if (error.empty()) error = "Invalid quiz syntax.";
+        if (error.find("at least two options") != std::string::npos || error.find("at least 1") != std::string::npos || error.find("too large") != std::string::npos)
+            throw std::runtime_error("Parser Error at line " + std::to_string(token.line) + ", column " + std::to_string(token.column) + ": " + error);
+        if (error.find("RBRACE") != std::string::npos)
+            error = "Expected '}' to close the OPTIONS block.";
+        if ((error.find("END") != std::string::npos || error.find("end of file") != std::string::npos) && token.type != TokenType::END_OF_FILE)
+            error = "Unexpected content after the last question.";
+        if (token.type == TokenType::END_OF_FILE && error.find("QUESTION") != std::string::npos)
+            error = "A quiz must contain at least one QUESTION.";
+        if (at > 0 && tokens[at - 1].type == TokenType::ANSWER && token.type != TokenType::NUMBER)
+            error = "Expected a numeric answer after ANSWER.";
+        if (at > 0 && tokens[at - 1].type == TokenType::DIFFICULTY && token.type == TokenType::IDENTIFIER)
+            error = "Invalid difficulty '" + token.lexeme + "'. Expected EASY, MEDIUM, or HARD.";
+        throw std::runtime_error("Parser Error at line " + std::to_string(token.line) + ", column " + std::to_string(token.column) + ": " + error);
     }
-
     return result;
 }
 
-int parseAnswerNumber(const Token& token) {
-
-    long long value = 0;
-
-    for (char c : token.lexeme) {
-
-        if (c < '0' || c > '9') {
-            fail(token, "ANSWER must be a positive whole number.");
-        }
-
-        value = value * 10 + (c - '0');
-
-        if (value > INT_MAX) {
-            fail(token, "Answer number is too large.");
-        }
-    }
-
-    if (value < 1) {
-        fail(
-            token,
-            "ANSWER must be at least 1 because options are numbered starting at 1."
-        );
-    }
-
-    return static_cast<int>(value);
-}
-
-} // namespace
-
-// Constructor
-Parser::Parser(const vector<Token>& inputTokens) {
-    tokens = inputTokens;
-
-    if (tokens.empty()) {
-        tokens.push_back({
-            TokenType::END_OF_FILE,
-            "",
-            1,
-            1
-        });
-    }
-}
-
-// Check whether all tokens are consumed
-bool Parser::isAtEnd() {
-    return peek().type == TokenType::END_OF_FILE;
-}
-
-// Get current token
-Token Parser::peek() {
-    return tokens[current];
-}
-
-// Get previous token
-Token Parser::previous() {
-    return tokens[current - 1];
-}
-
-// Move to next token
-Token Parser::advance() {
-
-    Token token = peek();
-
-    if (!isAtEnd()) {
-        current++;
-    }
-
-    return token;
-}
-
-// Check token type
-bool Parser::check(TokenType type) {
-
-    if (isAtEnd()) {
-        return type == TokenType::END_OF_FILE;
-    }
-
-    return peek().type == type;
-}
-
-// Consume expected token
-Token Parser::consume(
-    TokenType type,
-    const string& message
-) {
-
-    if (check(type)) {
-        return advance();
-    }
-
-    fail(
-        peek(),
-        message + " Found " + describeToken(peek()) + "."
-    );
-}
-
-// Extract string without quotation marks
-string Parser::consumeString(const string& message) {
-
-    Token token = consume(
-        TokenType::STRING,
-        message
-    );
-
-    return unescapeString(
-        token.lexeme.substr(1, token.lexeme.length() - 2)
-    );
-}
-
-// Parse difficulty
-void Parser::parseDifficulty(Quiz& quiz) {
-
-    consume(
-        TokenType::DIFFICULTY,
-        "Expected the DIFFICULTY keyword."
-    );
-
-    if (check(TokenType::EASY) ||
-        check(TokenType::MEDIUM) ||
-        check(TokenType::HARD)) {
-
-        quiz.difficulty = advance().lexeme;
-        return;
-    }
-
-    Token token = peek();
-
-    fail(
-        token,
-        "Invalid difficulty " +
-        (token.lexeme.empty()
-            ? string("value")
-            : "'" + token.lexeme + "'") +
-        ". Expected EASY, MEDIUM, or HARD, but found " +
-        describeToken(token) + "."
-    );
-}
-
-// Parse options
-void Parser::parseOptions(Question& question) {
-
-    consume(
-        TokenType::OPTIONS,
-        "Expected the OPTIONS keyword after the question text."
-    );
-
-    consume(
-        TokenType::LEFT_BRACE,
-        "Expected '{' to open the OPTIONS block."
-    );
-
-    while (check(TokenType::STRING)) {
-
-        question.options.push_back(
-            consumeString("Expected option text as a quoted string.")
-        );
-    }
-
-    if (question.options.size() < 2) {
-
-        fail(
-            peek(),
-            "A question must have at least two options; found " +
-            to_string(question.options.size()) + "."
-        );
-    }
-
-    if (!check(TokenType::RIGHT_BRACE)) {
-        fail(
-            peek(),
-            "Expected '}' to close the OPTIONS block. Found " +
-            describeToken(peek()) + "."
-        );
-    }
-
-    advance();
-}
-
-// Parse one question
-Question Parser::parseQuestion() {
-
-    Token questionToken = consume(
-        TokenType::QUESTION,
-        "Expected the QUESTION keyword."
-    );
-
-    Question question;
-
-    question.line = questionToken.line;
-    question.column = questionToken.column;
-
-    question.prompt = consumeString(
-        "Expected question text as a quoted string after QUESTION. "
-    );
-
-    if (check(TokenType::IMAGE)) {
-        advance();
-        question.imageData = consumeString("Expected a quoted embedded image after IMAGE.");
-        if (check(TokenType::IMAGE_ALT)) {
-            advance();
-            question.imageAlt = consumeString("Expected quoted alternative text after IMAGE_ALT.");
-        }
-    }
-
-    parseOptions(question);
-
-    consume(
-        TokenType::ANSWER,
-        "Expected ANSWER after the OPTIONS block."
-    );
-
-    Token answerToken = consume(
-        TokenType::NUMBER,
-        "Expected a numeric answer after ANSWER."
-    );
-
-    question.answerIndex = parseAnswerNumber(answerToken) - 1;
-
-    return question;
-}
-
-// Parse complete quiz
-Quiz Parser::parse() {
-
-    Quiz quiz;
-
-    consume(
-        TokenType::QUIZ,
-        "Expected the QUIZ keyword at the beginning of the file."
-    );
-
-    quiz.title = consumeString(
-        "Expected the quiz title as a quoted string after QUIZ. "
-    );
-    quiz.titleLine = previous().line;
-    quiz.titleColumn = previous().column;
-
-    consume(
-        TokenType::DESCRIPTION,
-        "Expected the DESCRIPTION keyword after the quiz title."
-    );
-
-    quiz.description = consumeString(
-        "Expected the quiz description as a quoted string after DESCRIPTION. "
-    );
-    quiz.descriptionLine = previous().line;
-    quiz.descriptionColumn = previous().column;
-
-    while (check(TokenType::DIFFICULTY) ||
-           check(TokenType::SHUFFLE_QUESTIONS) ||
-           check(TokenType::SHUFFLE_OPTIONS)) {
-        if (check(TokenType::DIFFICULTY)) {
-            parseDifficulty(quiz);
-        } else {
-            const bool questions = check(TokenType::SHUFFLE_QUESTIONS);
-            advance();
-            if (!check(TokenType::ON) && !check(TokenType::OFF)) {
-                fail(peek(), "Expected ON or OFF after shuffle setting.");
-            }
-            const bool enabled = advance().type == TokenType::ON;
-            if (questions) quiz.shuffleQuestions = enabled;
-            else quiz.shuffleOptions = enabled;
-        }
-    }
-
-    if (!check(TokenType::QUESTION)) {
-        fail(
-            peek(),
-            "A quiz must contain at least one QUESTION. Found " +
-            describeToken(peek()) + "."
-        );
-    }
-
-    while (check(TokenType::QUESTION)) {
-        quiz.questions.push_back(parseQuestion());
-    }
-
-    if (!check(TokenType::END_OF_FILE)) {
-        fail(
-            peek(),
-            "Unexpected content after the last question: found " +
-            describeToken(peek()) + "."
-        );
-    }
-
-    return quiz;
-}
+void yy::parser::error(const std::string& message) { parseError = message; }
